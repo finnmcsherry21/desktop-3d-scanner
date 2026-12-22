@@ -1,0 +1,23 @@
+Item,Spec / purpose,Qty needed,Qty owned,Status,Vendor,Unit price USD,Line price USD,Link / inventory source
+Printed parts (16 pcs),Base; platter; tower; arm; slider; cover; deck; pinion; pilot pin; pivot pin; 6x roller axle pins - Bambu PLA Basic,16,-,Have (print),Own Bambu PLA Basic filament,0.00,0.00,CAD/DesktopScanner_P2S_PLA_0.4.3mf
+Calibration mat,ArUco DICT_4X4_50 mat printed on matte paper at 100% scale; glued to platter,1,-,Have (print on paper),Home printer + paper,0.00,0.00,docs/calibration_mat_240mm.pdf
+ESP32 DevKit V1 Type-C,Turntable controller + BLE HID shutter,1,1,Have,Hardware tracker,0.00,0.00,inventory: ESP32 DEVKIT V1 TYPE-C
+NEMA 17 stepper,1.8 deg; 5 mm shaft; drives 20T pinion,1,2,Have,Hardware tracker,0.00,0.00,inventory: NEMA 17 Motor
+A4988 stepper driver,1/16 microstepping (MS1-MS3 high),1,5,Have,Hardware tracker,0.00,0.00,inventory: Stepper Motor Driver (HiLetgo A4988)
+LM2596 buck converter,12 V -> 5.0 V for ESP32 VIN,1,5,Have,Hardware tracker,0.00,0.00,inventory: LM2596 buck converter
+1000 uF 25 V electrolytic capacitor,Across A4988 VMOT/GND (owned; replaces 100 uF),1,10,Have,Hardware tracker,0.00,0.00,inventory: 1000 uF Capacitor
+DC barrel jack to wires,5.5 x 2.1 mm jack input in electronics bay,1,1,Have,Hardware tracker,0.00,0.00,inventory: DC Barrel Jack to wires
+12 V DC source,Owned 9-12.6 V 5200 mAh pack with DC5521 plug (check plug fits jack),1,1,Have,Hardware tracker,0.00,0.00,inventory: 5A 9-12.6V Battery
+USB-A to USB-C cable,ESP32 to PC (flashing + serial control),1,1,Have,Hardware tracker,0.00,0.00,inventory: USB-A to USB-C Wire
+Dupont jumper wires,Signal + power wiring,~20,1000,Have,Hardware tracker,0.00,0.00,inventory: Dupont Wires
+M3x8 socket head screws,4x NEMA 17 to motor deck + 4x motor deck to base inserts,8,20,Have,Hardware tracker,0.00,0.00,inventory: M3x8 socket head screw
+M3x6x4.2 heat-set inserts,Motor-deck posts in base (holes modelled at 4.2 mm OD),4,30,Have,Hardware tracker,0.00,0.00,inventory: M3x6x4.2 heat-set insert
+M3 set (grub) screw,Locks 20T pinion hub on NEMA 17 shaft flat,1,see note,Have (reuse),Reuse one M3 grub screw from the GT2 20T pulley set,0.00,0.00,inventory: GT2 20-tooth pulley (grub screws included)
+608ZZ ball bearings (owned),8x22x7 mm; 7 needed total (6 perimeter rollers + 1 central pilot),3,3,Have,Hardware tracker,0.00,0.00,inventory: Bearings (608-series ABEC-9)
+608ZZ ball bearings (buy),8x22x7 mm double shielded; 4 more needed (20-pack leaves 16 spare),4,0,Buy,Amazon (ships from Amazon; sold by Sackorange) - 20 pcs,6.79,6.79,https://www.amazon.com/dp/B07CVBSC9Y
+Smartphone,Camera (BLE volume-up shutter),1,1,Have,Own phone,0.00,0.00,
+,,,,,Amazon shipping (est. non-Prime standard under $35; $0 with Prime),,6.99,
+,,,,,BUY SUBTOTAL (items),,6.79,
+,,,,,ALL-IN TOTAL TO BUY (items + est. shipping; excl. tax),,13.78,
+OPTIONAL: LightingWill 12V 2A 5.5x2.1 mm wall adapter,Only if not using the owned 9-12.6 V battery pack,,,Optional,Amazon,7.88,7.88,https://www.amazon.com/dp/B01DM7H8FM
+OPTIONAL: HilBeliFU 200 pcs M3 set screw kit,Only if no spare GT2 grub screw,,,Optional,Amazon,7.99,7.99,https://www.amazon.com/dp/B0FNMP23VL

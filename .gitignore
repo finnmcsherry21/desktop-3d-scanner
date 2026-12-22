@@ -1,0 +1,6 @@
+tmp/
+__pycache__/
+*.pyc
+scan_out/
+photos/
+.venv/
