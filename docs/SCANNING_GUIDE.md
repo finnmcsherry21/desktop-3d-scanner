@@ -14,7 +14,7 @@
    ```bash
    python pipeline/scan_to_mesh.py --photos ./photos --out ./scan_out --port auto
    ```
-   Each pass takes 36 photos (one every 10°). Move the arm to the 10°, 30°, 55° and 75° detents when prompted.
+   Each pass takes 36 photos (one every 10°). Move the arm to the **15°, 35°, 55°, and 75°** M4 index-pin holes when prompted (pull the M4×50 lock knob, rotate the arm, re-insert the lock pin).
 6. Copy the photos from the phone to `./photos` with a USB cable (copy originals, not compressed chat copies).
 
 ## Reconstruct

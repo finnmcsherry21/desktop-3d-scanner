@@ -1,22 +1,22 @@
 {
   "interference": {
-    "elev_10": {
-      "checks": 83,
+    "elev_15": {
+      "checks": 257,
       "max_mm3": 0.0,
       "nonzero": []
     },
-    "elev_30": {
-      "checks": 83,
+    "elev_35": {
+      "checks": 262,
       "max_mm3": 0.0,
       "nonzero": []
     },
     "elev_55": {
-      "checks": 83,
+      "checks": 262,
       "max_mm3": 0.0,
       "nonzero": []
     },
     "elev_75": {
-      "checks": 83,
+      "checks": 262,
       "max_mm3": 0.0,
       "nonzero": []
     }
@@ -28,360 +28,570 @@
     "center_distance": 60.0,
     "worst_mesh_interference_mm3_over_cycle": 0.0
   },
+  "anti_tip_300g_empty_platter": {
+    "elev_15": {
+      "total_mass_g": 2386.3,
+      "com_mm": [
+        -0.38,
+        -94.49,
+        81.58
+      ],
+      "phone_com_y_mm": -360.96,
+      "front_support_edge_y_mm": -380.0,
+      "margin_to_front_edge_mm": 285.51,
+      "side_margin_mm": 125.62
+    },
+    "elev_35": {
+      "total_mass_g": 2386.3,
+      "com_mm": [
+        -0.38,
+        -83.43,
+        93.93
+      ],
+      "phone_com_y_mm": -296.78,
+      "front_support_edge_y_mm": -380.0,
+      "margin_to_front_edge_mm": 296.57,
+      "side_margin_mm": 125.62
+    },
+    "elev_55": {
+      "total_mass_g": 2386.3,
+      "com_mm": [
+        -0.38,
+        -68.82,
+        101.76
+      ],
+      "phone_com_y_mm": -216.11,
+      "front_support_edge_y_mm": -380.0,
+      "margin_to_front_edge_mm": 311.18,
+      "side_margin_mm": 125.62
+    },
+    "elev_75": {
+      "total_mass_g": 2386.3,
+      "com_mm": [
+        -0.38,
+        -52.41,
+        104.12
+      ],
+      "phone_com_y_mm": -128.67,
+      "front_support_edge_y_mm": -380.0,
+      "margin_to_front_edge_mm": 327.59,
+      "side_margin_mm": 125.62
+    }
+  },
+  "rev": 2,
+  "plates_summary": {
+    "plate_count": 4,
+    "part_count": 25,
+    "all_watertight": true,
+    "total_volume_cm3": 2486.9,
+    "est_printed_pla_g": 1695.8
+  },
   "plates": [
     {
-      "name": "P_Base",
+      "name": "P_Base_Bottom_Plate",
       "plate": 1,
       "watertight": true,
-      "volume_cm3": 398.7,
-      "solid_mass_g": 494.4,
-      "est_printed_mass_g": 271.9,
+      "volume_cm3": 757.4,
+      "solid_mass_g": 939.2,
+      "est_printed_mass_g": 516.5,
       "bounds_mm": [
         [
-          3.5,
-          3.5,
+          2.0,
+          2.0,
           0.0
         ],
         [
-          247.47,
-          247.5,
-          66.5
+          254.0,
+          254.0,
+          68.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 451.8
+      ]
     },
     {
-      "name": "P_Camera_Swing_Arm",
-      "plate": 3,
+      "name": "P_Cradle_Backplate",
+      "plate": 4,
       "watertight": true,
-      "volume_cm3": 184.44,
-      "solid_mass_g": 228.7,
-      "est_printed_mass_g": 125.8,
+      "volume_cm3": 119.17,
+      "solid_mass_g": 147.8,
+      "est_printed_mass_g": 81.3,
       "bounds_mm": [
         [
-          595.5,
-          3.5,
+          1108.0,
+          2.0,
           0.0
         ],
         [
-          832.99,
-          214.09,
-          100.0
+          1136.0,
+          182.0,
+          98.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 219.3
+      ]
     },
     {
-      "name": "P_Camera_Tower",
-      "plate": 3,
+      "name": "P_Cradle_Sliding_Jaw",
+      "plate": 4,
       "watertight": true,
-      "volume_cm3": 169.0,
-      "solid_mass_g": 209.6,
-      "est_printed_mass_g": 115.3,
+      "volume_cm3": 21.94,
+      "solid_mass_g": 27.2,
+      "est_printed_mass_g": 15.0,
       "bounds_mm": [
         [
-          623.5,
-          17.5,
+          1108.0,
+          232.0,
           0.0
         ],
         [
-          695.5,
-          83.5,
-          252.1
+          1140.0,
+          254.0,
+          93.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 243.8
+      ]
     },
     {
       "name": "P_Electronics_Cover",
       "plate": 3,
       "watertight": true,
-      "volume_cm3": 20.8,
-      "solid_mass_g": 25.8,
-      "est_printed_mass_g": 14.2,
+      "volume_cm3": 11.46,
+      "solid_mass_g": 14.2,
+      "est_printed_mass_g": 7.8,
       "bounds_mm": [
         [
-          631.5,
-          87.5,
+          690.0,
+          2.0,
           0.0
         ],
         [
-          754.9,
-          117.5,
-          48.4
-        ]
-      ],
-      "downward_area_off_bed_mm2": 103.6
-    },
-    {
-      "name": "P_Motor_Deck",
-      "plate": 3,
-      "watertight": true,
-      "volume_cm3": 11.62,
-      "solid_mass_g": 14.4,
-      "est_printed_mass_g": 7.9,
-      "bounds_mm": [
-        [
-          699.5,
-          17.5,
-          0.0
-        ],
-        [
-          759.5,
-          73.5,
+          780.0,
+          34.0,
           4.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 0.0
+      ]
     },
     {
-      "name": "P_Phone_Clamp_Slider",
-      "plate": 3,
+      "name": "P_Lock_Knob",
+      "plate": 4,
       "watertight": true,
-      "volume_cm3": 25.47,
-      "solid_mass_g": 31.6,
-      "est_printed_mass_g": 17.4,
+      "volume_cm3": 2.59,
+      "solid_mass_g": 3.2,
+      "est_printed_mass_g": 1.8,
       "bounds_mm": [
         [
-          763.5,
-          17.5,
+          992.0,
+          242.0,
           0.0
         ],
         [
-          790.8,
-          126.1,
-          12.0
+          1016.0,
+          254.0,
+          10.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 0.0
+      ]
+    },
+    {
+      "name": "P_Motor_Bridge_Plate",
+      "plate": 3,
+      "watertight": true,
+      "volume_cm3": 22.53,
+      "solid_mass_g": 27.9,
+      "est_printed_mass_g": 15.4,
+      "bounds_mm": [
+        [
+          594.0,
+          2.0,
+          0.0
+        ],
+        [
+          686.0,
+          56.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Motor_Post_1",
+      "plate": 3,
+      "watertight": true,
+      "volume_cm3": 27.49,
+      "solid_mass_g": 34.1,
+      "est_printed_mass_g": 18.7,
+      "bounds_mm": [
+        [
+          690.0,
+          38.0,
+          0.0
+        ],
+        [
+          709.0,
+          90.0,
+          48.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Motor_Post_2",
+      "plate": 3,
+      "watertight": true,
+      "volume_cm3": 27.49,
+      "solid_mass_g": 34.1,
+      "est_printed_mass_g": 18.7,
+      "bounds_mm": [
+        [
+          712.0,
+          38.0,
+          0.0
+        ],
+        [
+          731.0,
+          90.0,
+          48.0
+        ]
+      ]
     },
     {
       "name": "P_Pilot_Pin",
-      "plate": 3,
+      "plate": 4,
       "watertight": true,
-      "volume_cm3": 3.68,
-      "solid_mass_g": 4.6,
-      "est_printed_mass_g": 2.5,
+      "volume_cm3": 3.49,
+      "solid_mass_g": 4.3,
+      "est_printed_mass_g": 2.4,
       "bounds_mm": [
         [
-          821.5,
-          63.5,
+          1134.0,
+          20.0,
           0.0
         ],
         [
-          829.5,
-          71.5,
-          73.4
+          1142.0,
+          28.0,
+          69.5
         ]
-      ],
-      "downward_area_off_bed_mm2": 0.0
+      ]
     },
     {
       "name": "P_Pinion_20T",
       "plate": 3,
       "watertight": true,
-      "volume_cm3": 5.19,
-      "solid_mass_g": 6.4,
-      "est_printed_mass_g": 3.5,
+      "volume_cm3": 4.92,
+      "solid_mass_g": 6.1,
+      "est_printed_mass_g": 3.4,
       "bounds_mm": [
         [
-          795.5,
-          17.5,
+          604.0,
+          60.0,
           0.0
         ],
         [
-          828.5,
-          50.5,
-          12.0
+          637.0,
+          93.0,
+          10.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 10.4
-    },
-    {
-      "name": "P_Pivot_Pin",
-      "plate": 3,
-      "watertight": true,
-      "volume_cm3": 1.21,
-      "solid_mass_g": 1.5,
-      "est_printed_mass_g": 0.8,
-      "bounds_mm": [
-        [
-          831.5,
-          17.5,
-          0.0
-        ],
-        [
-          844.5,
-          30.5,
-          21.3
-        ]
-      ],
-      "downward_area_off_bed_mm2": 92.0
+      ]
     },
     {
       "name": "P_Platter_240mm",
       "plate": 2,
       "watertight": true,
-      "volume_cm3": 593.71,
-      "solid_mass_g": 736.2,
-      "est_printed_mass_g": 404.9,
+      "volume_cm3": 453.32,
+      "solid_mass_g": 562.1,
+      "est_printed_mass_g": 309.2,
       "bounds_mm": [
         [
-          299.5,
-          3.5,
+          304.03,
+          8.01,
           0.0
         ],
         [
-          539.45,
-          243.47,
-          19.0
+          543.97,
+          247.99,
+          17.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 0.0
-    },
-    {
-      "name": "P_Roller_Axle_Pin_2",
-      "plate": 3,
-      "watertight": true,
-      "volume_cm3": 1.07,
-      "solid_mass_g": 1.3,
-      "est_printed_mass_g": 0.7,
-      "bounds_mm": [
-        [
-          831.5,
-          33.5,
-          0.0
-        ],
-        [
-          842.5,
-          44.5,
-          19.5
-        ]
-      ],
-      "downward_area_off_bed_mm2": 44.7
-    },
-    {
-      "name": "P_Roller_Axle_Pin_3",
-      "plate": 3,
-      "watertight": true,
-      "volume_cm3": 1.07,
-      "solid_mass_g": 1.3,
-      "est_printed_mass_g": 0.7,
-      "bounds_mm": [
-        [
-          723.5,
-          37.5,
-          0.0
-        ],
-        [
-          734.5,
-          48.5,
-          19.5
-        ]
-      ],
-      "downward_area_off_bed_mm2": 44.7
-    },
-    {
-      "name": "P_Roller_Axle_Pin_4",
-      "plate": 3,
-      "watertight": true,
-      "volume_cm3": 1.07,
-      "solid_mass_g": 1.3,
-      "est_printed_mass_g": 0.7,
-      "bounds_mm": [
-        [
-          823.5,
-          47.5,
-          0.0
-        ],
-        [
-          834.5,
-          58.5,
-          19.5
-        ]
-      ],
-      "downward_area_off_bed_mm2": 44.7
-    },
-    {
-      "name": "P_Roller_Axle_Pin_5",
-      "plate": 3,
-      "watertight": true,
-      "volume_cm3": 1.07,
-      "solid_mass_g": 1.3,
-      "est_printed_mass_g": 0.7,
-      "bounds_mm": [
-        [
-          795.5,
-          51.5,
-          0.0
-        ],
-        [
-          806.5,
-          62.5,
-          19.5
-        ]
-      ],
-      "downward_area_off_bed_mm2": 44.7
-    },
-    {
-      "name": "P_Roller_Axle_Pin_6",
-      "plate": 3,
-      "watertight": true,
-      "volume_cm3": 1.07,
-      "solid_mass_g": 1.3,
-      "est_printed_mass_g": 0.7,
-      "bounds_mm": [
-        [
-          809.5,
-          53.5,
-          0.0
-        ],
-        [
-          820.5,
-          64.5,
-          19.5
-        ]
-      ],
-      "downward_area_off_bed_mm2": 44.7
+      ]
     },
     {
       "name": "P_Roller_Axle_Pin_1",
-      "plate": 3,
+      "plate": 4,
       "watertight": true,
-      "volume_cm3": 1.07,
-      "solid_mass_g": 1.3,
+      "volume_cm3": 1.09,
+      "solid_mass_g": 1.4,
       "est_printed_mass_g": 0.7,
       "bounds_mm": [
         [
-          833.5,
-          57.5,
+          1056.0,
+          2.0,
           0.0
         ],
         [
-          844.5,
-          68.5,
-          19.5
+          1067.0,
+          13.0,
+          20.0
         ]
-      ],
-      "downward_area_off_bed_mm2": 44.7
+      ]
+    },
+    {
+      "name": "P_Roller_Axle_Pin_2",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 1.09,
+      "solid_mass_g": 1.4,
+      "est_printed_mass_g": 0.7,
+      "bounds_mm": [
+        [
+          1082.0,
+          2.0,
+          0.0
+        ],
+        [
+          1093.0,
+          13.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Roller_Axle_Pin_3",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 1.09,
+      "solid_mass_g": 1.4,
+      "est_printed_mass_g": 0.7,
+      "bounds_mm": [
+        [
+          1108.0,
+          82.0,
+          0.0
+        ],
+        [
+          1119.0,
+          93.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Roller_Axle_Pin_4",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 1.09,
+      "solid_mass_g": 1.4,
+      "est_printed_mass_g": 0.7,
+      "bounds_mm": [
+        [
+          1026.0,
+          94.0,
+          0.0
+        ],
+        [
+          1037.0,
+          105.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Roller_Axle_Pin_5",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 1.09,
+      "solid_mass_g": 1.4,
+      "est_printed_mass_g": 0.7,
+      "bounds_mm": [
+        [
+          1026.0,
+          108.0,
+          0.0
+        ],
+        [
+          1037.0,
+          119.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Roller_Axle_Pin_6",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 1.09,
+      "solid_mass_g": 1.4,
+      "est_printed_mass_g": 0.7,
+      "bounds_mm": [
+        [
+          1026.0,
+          122.0,
+          0.0
+        ],
+        [
+          1037.0,
+          133.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Splice_Plate",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 5.98,
+      "solid_mass_g": 7.4,
+      "est_printed_mass_g": 4.1,
+      "bounds_mm": [
+        [
+          1108.0,
+          186.0,
+          0.0
+        ],
+        [
+          1130.0,
+          232.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Stabilizer_Rail",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 253.55,
+      "solid_mass_g": 314.4,
+      "est_printed_mass_g": 172.9,
+      "bounds_mm": [
+        [
+          889.0,
+          1.0,
+          0.0
+        ],
+        [
+          989.0,
+          255.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Swing_Arm",
+      "plate": 3,
+      "watertight": true,
+      "volume_cm3": 168.85,
+      "solid_mass_g": 209.4,
+      "est_printed_mass_g": 115.2,
+      "bounds_mm": [
+        [
+          612.36,
+          7.41,
+          0.0
+        ],
+        [
+          827.64,
+          248.59,
+          20.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Tower_Cheek_1",
+      "plate": 3,
+      "watertight": true,
+      "volume_cm3": 109.58,
+      "solid_mass_g": 135.9,
+      "est_printed_mass_g": 74.7,
+      "bounds_mm": [
+        [
+          822.0,
+          36.0,
+          0.0
+        ],
+        [
+          846.0,
+          136.0,
+          172.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Tower_Cheek_2",
+      "plate": 3,
+      "watertight": true,
+      "volume_cm3": 109.58,
+      "solid_mass_g": 135.9,
+      "est_printed_mass_g": 74.7,
+      "bounds_mm": [
+        [
+          594.0,
+          60.0,
+          0.0
+        ],
+        [
+          618.0,
+          160.0,
+          172.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Wall_Back",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 120.49,
+      "solid_mass_g": 149.4,
+      "est_printed_mass_g": 82.2,
+      "bounds_mm": [
+        [
+          992.0,
+          2.0,
+          0.0
+        ],
+        [
+          1052.0,
+          238.0,
+          22.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Wall_Side_1",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 130.27,
+      "solid_mass_g": 161.5,
+      "est_printed_mass_g": 88.8,
+      "bounds_mm": [
+        [
+          1056.0,
+          2.0,
+          0.0
+        ],
+        [
+          1078.0,
+          238.0,
+          60.0
+        ]
+      ]
+    },
+    {
+      "name": "P_Wall_Side_2",
+      "plate": 4,
+      "watertight": true,
+      "volume_cm3": 130.27,
+      "solid_mass_g": 161.5,
+      "est_printed_mass_g": 88.8,
+      "bounds_mm": [
+        [
+          1082.0,
+          2.0,
+          0.0
+        ],
+        [
+          1104.0,
+          238.0,
+          60.0
+        ]
+      ]
     }
   ],
-  "plate_assignment": {
-    "P_Base": 1,
-    "P_Platter_240mm": 2,
-    "P_Camera_Swing_Arm": 3,
-    "P_Camera_Tower": 3,
-    "P_Electronics_Cover": 3,
-    "P_Motor_Deck": 3,
-    "P_Phone_Clamp_Slider": 3,
-    "P_Pilot_Pin": 3,
-    "P_Pinion_20T": 3,
-    "P_Pivot_Pin": 3,
-    "P_Roller_Axle_Pin_2": 3,
-    "P_Roller_Axle_Pin_3": 3,
-    "P_Roller_Axle_Pin_4": 3,
-    "P_Roller_Axle_Pin_5": 3,
-    "P_Roller_Axle_Pin_6": 3,
-    "P_Roller_Axle_Pin_1": 3
+  "wiring": {
+    "file": "docs/electronics_wiring_photo.png",
+    "wire_count": 21,
+    "overlapping_parallel_runs": 0,
+    "point_crossings": 11
   }
 }

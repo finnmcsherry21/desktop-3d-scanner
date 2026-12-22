@@ -1,37 +1,29 @@
-# Wiring
+# Electronics Wiring & Firmware (Rev 2)
 
-Photo schematic: `docs/electronics_wiring_photo.png`. Pin map matches `firmware/turntable_ble_shutter/turntable_ble_shutter.ino`.
+![Photo-based wiring schematic](electronics_wiring_photo.png)
 
-## Pin table
+## Pin Map (matches `firmware/turntable_ble_shutter/turntable_ble_shutter.ino`)
 
-| From | To | Wire colour in schematic |
-|---|---|---|
-| ESP32 GPIO26 | A4988 STEP | blue |
-| ESP32 GPIO27 | A4988 DIR | orange |
-| ESP32 GPIO25 | A4988 ENABLE (active LOW) | purple |
-| ESP32 GPIO33 | A4988 MS1, MS2, MS3 (all three bridged = 1/16 step) | yellow |
-| ESP32 3V3 | A4988 VDD | yellow |
-| ESP32 GND | A4988 logic GND | black |
-| A4988 RESET | A4988 SLEEP (bridge) | — |
-| LM2596 OUT+ (set to 5.0 V) | ESP32 VIN | pink |
-| LM2596 OUT− | GND | black |
-| DC jack centre (+) | A4988 VMOT and LM2596 IN+ | red |
-| DC jack sleeve (−) | A4988 GND and LM2596 IN− | black |
-| 1000 µF capacitor | + to VMOT, − (stripe) to GND, close to A4988 | — |
-| A4988 1A / 1B | NEMA 17 coil A | green / green |
-| A4988 2A / 2B | NEMA 17 coil B | brown / brown |
+| Signal / Rail | From | To | Color in Diagram |
+|---|---|---|---|
+| `STEP` | ESP32 `GPIO26` | A4988 `STEP` | Blue |
+| `DIR` | ESP32 `GPIO27` | A4988 `DIR` | Orange |
+| `ENABLE` (active LOW) | ESP32 `GPIO25` | A4988 `EN` | Purple |
+| `MS1 / MS2 / MS3` (1/16) | ESP32 `GPIO33` | A4988 `MS1`, `MS2`, `MS3` (bridged) | Teal |
+| `SLEEP / RESET` | A4988 `SLP` | A4988 `RST` (short jumper) | Gray |
+| Logic Supply `3.3 V` | ESP32 `3V3` | A4988 `VDD` | Yellow |
+| Logic Supply `5.0 V` | LM2596 `OUT+` | ESP32 `VIN` | Magenta |
+| Common Logic `GND` | LM2596 `OUT-` | ESP32 `GND` + A4988 `GND` (logic) | Black |
+| Motor Power `+12 V` | DC Jack Center (+) | LM2596 `IN+`, 1000 µF `+`, A4988 `VMOT` | Red |
+| Motor `GND` | DC Jack Sleeve (-) | LM2596 `IN-`, 1000 µF `-`, A4988 `GND` (motor) | Black |
+| Stepper Coil 1 | A4988 `1B`, `1A` | NEMA 17 Coil 1 pair | Green |
+| Stepper Coil 2 | A4988 `2A`, `2B` | NEMA 17 Coil 2 pair | Brown |
 
-## Steps
-1. **Before connecting the ESP32**, power the LM2596 from 12 V and adjust its trim pot until OUT = **5.0 V**. Then connect it to ESP32 VIN.
-2. Fit the 1000 µF capacitor across A4988 VMOT (+) and GND (−).
-3. Never plug or unplug the motor while powered. Find coil pairs with a multimeter (continuity): pair 1 -> 1A/1B, pair 2 -> 2A/2B. If the motor vibrates instead of turning, swap the two wires of one pair.
-4. Set the A4988 current limit to suit the motor's rated current (turn the pot; measure Vref per the A4988 datasheet, I_max ≈ Vref / (8 × R_sense)).
-5. Common ground: ESP32 GND, A4988 GND, LM2596 OUT− and the DC jack sleeve must all be connected.
+> **Diagram verification:** Built from real board photos with pad-to-pad routing and **0 overlapping wire segments** (parallel runs are visibly spaced apart).
 
-## Firmware
-1. Arduino IDE: install the ESP32 board package and the library **"ESP32 BLE Keyboard" by T-vK**.
-2. Board: *ESP32 Dev Module*. Open `firmware/turntable_ble_shutter/turntable_ble_shutter.ino`, select the ESP32 COM port, upload.
-3. Serial monitor at 115200 baud: should print `READY desktop-scanner turntable + BLE shutter`. Send `PING` -> `PONG`.
-4. On the phone, pair Bluetooth device **"Scanner Turntable"**. The shutter is a volume-up key, which works with the stock iOS/Android camera apps.
-
-Serial CLI: `PING | STEP <deg> | SHUTTER | SCAN <photos> <settle_ms> | SETTLE <ms> | SPEED <deg_s> | ENABLE | DISABLE | STATUS`
+## Critical Bring-Up Steps
+1. **Set LM2596 to 5.00 V first:** Power the LM2596 from the 12 V source *without* the ESP32 connected, measure `OUT+`/`OUT-` with a multimeter, and turn the trimpot to **5.00 V**.
+2. **Place the 1000 µF / 25 V capacitor** as close as possible to A4988 `VMOT` and `GND` (white stripe = negative).
+3. **Identify NEMA 17 coil pairs** with a multimeter continuity beep: one continuous pair goes to `1A/1B`, the other pair to `2A/2B`. Never unplug the motor while 12 V is powered.
+4. **Set A4988 current limit (`Vref`):** Target ~0.8–1.0 A per coil (`Vref ≈ 0.64–0.80 V` on standard R100 sense-resistor boards).
+5. **Flash firmware:** Open `firmware/turntable_ble_shutter/turntable_ble_shutter.ino` in Arduino IDE, install **ESP32 BLE Keyboard** (T-vK), select **ESP32 Dev Module**, and upload over USB. Pair your phone via Bluetooth to **"Scanner Turntable"** — the BLE Volume-Up shutter needs no extra wiring.

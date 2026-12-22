@@ -1,36 +1,32 @@
-# Assembly
+# Assembly Guide (Rev 2)
 
-See `docs/assembly_steps.png` (build sequence + plate layout) and `CAD/Assembly_Exploded.png`.
+![Build sequence and 4-plate layout](assembly_steps.png)
 
-## 1. Print (Bambu Lab P2S, 0.4 mm nozzle, Bambu PLA Basic)
+## 1. Printing (`CAD/DesktopScanner_P2S_PLA_0.4.3mf`)
+- **Printer / material:** Bambu Lab P2S (256 × 256 mm plates), **all PLA** (Bambu PLA Basic), 0.4 mm nozzle, **supports OFF**.
+- **Layout:** **4 plates**, **25 watertight parts** (17 unique STLs), ~1,696 g estimated printed PLA (55% effective fill/walls):
+  - **Plate 1 (1 part):** `P_Base_Bottom_Plate` (252 × 252 mm)
+  - **Plate 2 (1 part):** `P_Platter_240mm` (Ø240 mm)
+  - **Plate 3 (8 parts):** `P_Swing_Arm` (diagonal), `P_Motor_Bridge_Plate`, `P_Electronics_Cover`, `P_Tower_Cheek` (×2), `P_Motor_Post` (×2), `P_Pinion_20T`
+  - **Plate 4 (15 parts):** `P_Stabilizer_Rail` (flat), `P_Wall_Back`, `P_Wall_Side` (×2), `P_Cradle_Backplate`, `P_Splice_Plate`, `P_Cradle_Sliding_Jaw`, `P_Lock_Knob`, `P_Roller_Axle_Pin` (×6), `P_Pilot_Pin`
+- **Recommended slicer settings:** 0.20 mm layers, 3 walls, 20% gyroid infill (4 walls / 40% infill for `P_Pinion_20T` and `P_Swing_Arm`). All hardware holes are modelled at nominal metric size (4.20 mm OD for M3 heat-set inserts); tune clearances with Bambu Studio XY hole compensation if needed.
 
-Open `CAD/DesktopScanner_P2S_PLA_0.4.3mf` in Bambu Studio. It has 3 plates, 16 objects:
+## 2. Heat-Set Inserts (27× M3×6×4.2)
+Press inserts flush with a soldering iron + M3 insert tip:
+- **Base bottom plate (14):** 9 around perimeter for walls, 4 for motor posts, 1 at front splice (`Y = -114 mm`).
+- **Stabilizer rail (5):** 1 at rear splice (`Y = -133 mm`), 4 for the twin tower cheek feet.
+- **Motor posts (4):** 2 in the top of each motor post for the motor bridge plate.
+- **Back wall (2):** 2 on the outside face for the bolt-on electronics cover.
+- **Cradle backplate (2):** 2 in the bottom edge for mounting to the swing arm.
 
-| Plate | Parts |
-|---|---|
-| 1 | P_Base |
-| 2 | P_Platter_240mm (Ø240, integral 100T internal ring gear) |
-| 3 | Camera swing arm, camera tower, motor deck, phone clamp slider, snap-fit electronics cover, 20T pinion, pilot pin, pivot pin, 6x roller axle pins |
-
-Settings:
-- Filament: Bambu PLA Basic. Nozzle 0.4 mm. Layer height 0.20 mm.
-- Walls 4, top/bottom 5 layers, infill 25–40% gyroid (audit mass estimate assumes ~55% effective; solid mass is 1761 g, so expect roughly 0.8–1.0 kg total).
-- **Supports: OFF.** Holes are teardrops / 45° features.
-- Do not rescale. Hole sizes are nominal; tune fit with XY compensation if needed.
-- Estimated printed mass: ~969 g at the audit's 55% assumption.
-
-## 2. Calibration mat
-Print `docs/calibration_mat_240mm.pdf` at **100% / Actual size**. Check the 100 mm ruler bar with calipers (must read 100.0 mm). Cut on the Ø240 outline and glue it flat, centred, on top of the platter. Use matte paper (no glare).
-
-## 3. Build sequence
-1. **Base + inserts:** heat-set 4x M3x6x4.2 inserts into the motor-deck posts in the base.
-2. **Motor + deck:** hang the NEMA 17 under the motor deck with 4x M3x8. Fix the deck to the posts with 4x M3x8 into the inserts.
-3. **Pinion + rollers:** press the 20T pinion onto the motor shaft (flat aligned) and lock with the M3 grub screw. Put a 608ZZ on each of the 6 printed roller axle pins and seat the pins in the perimeter brackets. Seat the central 608ZZ in the centre boss.
-4. **Platter:** press the Ø8 pilot pin into the platter socket (if not already seated), then lower the platter so the pilot pin enters the central 608ZZ and the ring gear meshes with the pinion. Turn it by hand: it must rotate freely with no binding.
-5. **Electronics:** mount ESP32, A4988 and LM2596 in the bay, wire per `docs/WIRING.md`, then snap on the electronics cover.
-6. **Tower + arm:** slide the tower shoe down onto the two dovetail rails on the base. Insert the pivot pin through tower and arm hub (split tip snaps through). Fit the phone clamp slider onto the arm's dovetail grooves.
-
-## 4. Checks
-- Platter turns smoothly by hand with power off.
-- Phone sits firmly in the clamp, lens facing the platter centre.
-- Arm clicks into each detent: 10°, 30°, 55°, 75°.
+## 3. Mechanical Build Sequence
+1. **Join base & anti-tip stabilizer rail:** Butt `P_Stabilizer_Rail` against the front edge of `P_Base_Bottom_Plate` and bolt `P_Splice_Plate` across the seam with 2× `M3×12` SHCS.
+2. **Motor posts, bridge & NEMA 17:** Bolt the 2× `P_Motor_Post` uprights to the base with 4× `M3×10` SHCS. Bolt the NEMA 17 stepper to the underside of `P_Motor_Bridge_Plate` with 4× `M3×8` SHCS, then bolt the bridge onto the posts with 4× `M3×10` SHCS.
+3. **Pinion & 7× 608ZZ bearings:** Slide `P_Pinion_20T` onto the NEMA 17 shaft and lock the M3 grub screw onto the D-flat. Press 1× `608ZZ` into the central pilot seat and mount 6× `608ZZ` perimeter load rollers on the 6× `P_Roller_Axle_Pin` pins.
+4. **Walls, electronics & rear cover:** Bolt 2× `P_Wall_Side` and 1× `P_Wall_Back` to the base with 9× `M3×10` SHCS. Wire the ESP32, A4988, LM2596, 1000 µF cap, and DC jack per [WIRING.md](WIRING.md) and bolt `P_Electronics_Cover` onto the rear opening with 2× `M3×8` SHCS.
+5. **Drop on the Ø240 mm platter:** Lower `P_Platter_240mm` so its 100T internal ring gear meshes with the 20T pinion and rests on the 6 perimeter rollers; drop `P_Pilot_Pin` into the center bearing. Print `docs/calibration_mat_240mm.pdf` at 100% scale (verify the 100 mm ruler), trim, and glue flat to the platter.
+6. **Tower cheeks, swing arm & clip-in phone cradle:**
+   - Bolt the 2× `P_Tower_Cheek` plates to the stabilizer rail with 4× `M3×12` SHCS.
+   - Pivot `P_Swing_Arm` between the cheeks on 1× `M4×50` SHCS + M4 nut (snug, not binding).
+   - Press/glue `P_Lock_Knob` onto the head of the second `M4×50` SHCS; slide it through any of the **4 elevation index holes (15°, 35°, 55°, 75°)** and thread the second M4 nut on the far side when locking for a pass.
+   - Bolt `P_Cradle_Backplate` to the arm end with 2× `M3×30` SHCS. Slide `P_Cradle_Sliding_Jaw` into the horizontal backplate slot and loop a single **`#33` rubber band** around the backplate peg and sliding-jaw rear peg. Pull the jaw open, drop the phone in, and release to clip it firmly in place.
