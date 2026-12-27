@@ -6,7 +6,7 @@ Typical use (one click):
 
 What it does:
   1. (optional) drives the ESP32 turntable over USB serial through 4 elevation passes
-     (you move the detented camera arm to 10/30/55/75 deg between passes when prompted)
+     (you move the detented camera arm to 15/35/55/75 deg between passes when prompted)
   2. ingests phone photos (JPEG / PNG / HEIC), converts HEIC to JPEG
   3. detects the printed DICT_4X4_50 ArUco ring (12 markers, centres at R = 102.00 mm) and
      computes the metric scale (mm per reconstruction unit)
@@ -36,7 +36,7 @@ N_MARKERS = 12
 MARKER_RING_RADIUS_MM = 102.00
 MARKER_SIZE_MM = 22.00
 RULER_LENGTH_MM = 100.00
-ELEVATIONS_DEG = [10.0, 30.0, 55.0, 75.0]
+ELEVATIONS_DEG = [15.0, 35.0, 55.0, 75.0]
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".tif", ".tiff"}
 
 

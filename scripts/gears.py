@@ -1,7 +1,7 @@
 """Involute gear geometry (module m, 20 deg pressure angle) as DIRECT 2D closed polygons.
 
 Both the external 20T pinion and the 100T internal ring gear are built from analytical
-involute flank points -> one closed Polygon wire each -> ONE extrusion. No 3D boolean
+involute flank points -> one closed polygon wire each -> ONE extrusion. No 3D boolean
 loops are used to cut teeth (only the pinion's D-bore / hub use trivial primitives).
 
 Conventions
@@ -14,8 +14,6 @@ Conventions
 """
 import math
 import numpy as np
-from shapely.geometry import Polygon as ShPoly
-from build123d import Face, Wire, Polygon, extrude, Cylinder, Align, Pos, Box, Rot
 
 ALPHA = math.radians(20.0)
 
@@ -155,12 +153,6 @@ def _dedupe(pts, tol=1e-7):
     return out
 
 
-def polygon_face(outer_pts, holes=()):
-    outer = Wire.make_polygon([(x, y, 0) for x, y in outer_pts], close=True)
-    inner = [Wire.make_polygon([(x, y, 0) for x, y in h], close=True) for h in holes]
-    return Face(outer, inner_wires=inner) if inner else Face(outer)
-
-
 def dflat_hole_points(bore_d=5.0, flat_from_center=2.0, n=48):
     """NEMA 17 shaft bore: 5.0 mm dia with flat, flat at 2.0 mm from centre (4.5 mm across)."""
     # circumscribed polygon so the polygonal bore fully contains the nominal Ø5.00 shaft
@@ -172,59 +164,3 @@ def dflat_hole_points(bore_d=5.0, flat_from_center=2.0, n=48):
     return pts
 
 
-def make_pinion(m=1.5, z=20, thickness=8.0, backlash=0.30, hub_d=14.0, hub_h=6.0,
-                bore_d=5.0, flat_from_center=2.0, set_screw=True):
-    pts = external_gear_points(m, z, backlash=backlash)
-    bore = dflat_hole_points(bore_d, flat_from_center)
-    face = polygon_face(pts, [bore])
-    g = extrude(face, amount=thickness)
-    h = thickness
-    if hub_d:
-        hub = extrude(polygon_face(_circle_pts(hub_d / 2), [bore]), amount=hub_h)
-        g = g + Pos(0, 0, thickness) * hub
-        h = thickness + hub_h
-    if set_screw and hub_d:
-        # radial M3 hole (3.0 mm tap/pilot for M3 grub) from +X onto the flat, teardrop for horizontal printing? printed flat -> hole horizontal.
-        zc = thickness + hub_h / 2.0
-        ss = Pos(flat_from_center, 0, zc) * Rot(0, 90, 0) * _teardrop_prism(1.5, hub_d)
-        g = g - ss
-    return g
-
-
-def _circle_pts(r, n=72):
-    return [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)]
-
-
-def _teardrop_prism(r, length):
-    """Teardrop hole prism extruded along +Z (to be rotated horizontal): round bottom, 45 deg roof."""
-    pts = []
-    for a in np.linspace(math.radians(-45 - 90), math.radians(225 + 90), 40):
-        pass
-    # circle from 135 deg CCW to 45 deg, then apex
-    angs = np.linspace(math.radians(135), math.radians(135 + 270), 40)
-    pts = [(r * math.cos(a), r * math.sin(a)) for a in angs]
-    pts.append((0, r * math.sqrt(2)))
-    face = polygon_face(pts)
-    return extrude(face, amount=length)
-
-
-def make_internal_ring(m=1.5, z=100, thickness=8.0, rim_outer_r=88.0, backlash=0.0,
-                       holes=()):
-    """Internal ring gear: outer rim circle + toothed inner boundary as a hole -> ONE extrusion."""
-    inner = internal_ring_profile_points(m, z, backlash=backlash)
-    outer = _circle_pts(rim_outer_r, 180)
-    face = polygon_face(outer, [inner, *holes])
-    return extrude(face, amount=thickness)
-
-
-def mesh_overlap_area(pin_pts, ring_inner_pts, cd=60.0, pin_phase_deg=0.0, ring_phase_deg=0.0):
-    """2D overlap area between pinion (placed at +cd) and ring material (shapely, instant)."""
-    ring_outer = _circle_pts(200.0, 64)
-    ring_mat = ShPoly(ring_outer, holes=[ring_inner_pts])
-    if ring_phase_deg:
-        from shapely.affinity import rotate
-        ring_mat = rotate(ring_mat, ring_phase_deg, origin=(0, 0))
-    pin = ShPoly(pin_pts)
-    from shapely.affinity import rotate, translate
-    pin = translate(rotate(pin, pin_phase_deg, origin=(0, 0)), cd, 0)
-    return pin.intersection(ring_mat).area

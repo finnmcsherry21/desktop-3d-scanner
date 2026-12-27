@@ -1,0 +1,79 @@
+{
+ "interference": {
+  "base, drive and electronics": {
+   "pairs_tested": 143,
+   "overlaps_mm3": []
+  },
+  "platter through a full turn vs everything but the pinion": {
+   "pairs_tested": 15,
+   "overlaps_mm3": []
+  },
+  "platter, pilot pin and pinion": {
+   "pairs_tested": 3,
+   "overlaps_mm3": []
+  },
+  "arm": {
+   "pairs_tested": 33,
+   "overlaps_mm3": []
+  },
+  "arm + phone vise + phone": {
+   "pairs_tested": 75,
+   "overlaps_mm3": []
+  },
+  "arm + camera": {
+   "pairs_tested": 39,
+   "overlaps_mm3": []
+  },
+  "arm + camera + stop": {
+   "pairs_tested": 55,
+   "overlaps_mm3": []
+  },
+  "vise at 58 mm": {
+   "pairs_tested": 37,
+   "overlaps_mm3": []
+  },
+  "vise at 66 mm": {
+   "pairs_tested": 35,
+   "overlaps_mm3": []
+  },
+  "vise at 71.3 mm": {
+   "pairs_tested": 35,
+   "overlaps_mm3": []
+  },
+  "vise at 85 mm": {
+   "pairs_tested": 35,
+   "overlaps_mm3": []
+  },
+  "vise at 95 mm": {
+   "pairs_tested": 34,
+   "overlaps_mm3": []
+  },
+  "15 deg": {
+   "pairs_tested": 28,
+   "overlaps_mm3": []
+  },
+  "35 deg": {
+   "pairs_tested": 28,
+   "overlaps_mm3": []
+  },
+  "55 deg": {
+   "pairs_tested": 24,
+   "overlaps_mm3": []
+  },
+  "75 deg": {
+   "pairs_tested": 28,
+   "overlaps_mm3": []
+  },
+  "arm travel 15 to 75 deg, 5 deg steps, both modes": {
+   "pairs_tested": 42,
+   "overlaps_mm3": []
+  }
+ },
+ "gear_mesh": {
+  "steps": 36,
+  "worst_overlap_mm3": 0.0,
+  "min_flank_gap_mm": 0.141,
+  "center_distance_mm": 60.0
+ },
+ "pairs_total": 689
+}

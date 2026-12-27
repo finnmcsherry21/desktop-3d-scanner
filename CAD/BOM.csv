@@ -1,29 +1,37 @@
 Item,Spec / Role,Qty Needed,Qty Owned,Status,Vendor / Source,Unit Price USD,Line Total USD,Link / Inventory Match
-Printed parts (25 instances / 17 unique),All PLA (Bambu PLA Basic) on Bambu P2S 0.4 mm nozzle supports OFF (~1696 g est. across 4 plates),1 set,Have,Have,Bambu Lab P2S + Bambu PLA Basic,0.00,0.00,inventory: Bambu Lab P2S 3D printer (PLA on hand)
-ArUco calibration mat,Print docs/calibration_mat_240mm.pdf at 100% scale on matte letter paper,1,Have,Have,Home printer + glue stick,0.00,0.00,docs/calibration_mat_240mm.pdf
-ESP32 DevKit V1 Type-C,Turntable controller + BLE HID camera shutter,1,1,Have,Hardware tracker,0.00,0.00,inventory: ESP32 DEVKIT V1 TYPE-C
-NEMA 17 stepper motor,Bipolar 200 steps/rev 5 mm D-shaft 31 mm M3 pattern,1,2,Have,Hardware tracker,0.00,0.00,inventory: NEMA 17 Motor
-A4988 stepper driver,HiLetgo A4988 (set 1/16 microstep + Vref 0.40 V = 0.5 A on R100 boards),1,5,Have,Hardware tracker,0.00,0.00,inventory: Stepper Motor Driver
-LM2596 buck converter,Step down 12 V to 5.00 V for ESP32 VIN,1,5,Have,Hardware tracker,0.00,0.00,inventory: LM2596 buck converter
-1000 uF / 25 V electrolytic capacitor,Decoupling across A4988 VMOT and GND,1,10,Have,Hardware tracker,0.00,0.00,inventory: 1000 uF Capacitor
-DC barrel jack to wires,5.5 x 2.1 mm input jack in rear bay,1,1,Have,Hardware tracker,0.00,0.00,inventory: DC Barrel Jack to wires
-12 V DC source,Owned 9-12.6 V 5200 mAh Li-ion pack with DC5521 plug,1,1,Have,Hardware tracker,0.00,0.00,inventory: 5A 9-12.6V Battery
-USB-A to USB-C cable,ESP32 to PC (flashing + serial CLI),1,1,Have,Hardware tracker,0.00,0.00,inventory: USB-A to USB-C Wire
-Dupont jumper wires,Pad-to-pad signal and logic power wiring,~20,1000,Have,Hardware tracker,0.00,0.00,inventory: Dupont Wires
-M3x6x4.2 heat-set inserts,Walls (9) + motor posts/bridge (8) + cover (2) + splice (2) + cheek feet (4) + cradle (2) (holes modelled at 4.20 mm OD),27,30,Have,Hardware tracker,0.00,0.00,inventory: M3x6x4.2 heat-set insert
-M3x8 socket head cap screws,NEMA 17 to motor bridge (4) + rear electronics cover (2),6,20,Have,Hardware tracker,0.00,0.00,inventory: M3x8 socket head screw
-M3x12 socket head cap screws,Stabilizer splice plate (2) + tower cheek feet to stabilizer rail (4),6,20,Have,Hardware tracker,0.00,0.00,inventory: M3x12 socket head screw
-M3x30 socket head cap screws,Swing arm end to cradle backplate inserts (2),2,20,Have,Hardware tracker,0.00,0.00,inventory: M3x30 socket head screw
-M3x6 set (grub) screw,Locks 20T pinion hub onto NEMA 17 shaft flat,1,see note,Have (reuse),Reuse one M3 grub screw from GT2 20T pulley set,0.00,0.00,inventory: GT2 20-tooth pulley
-M4x50 socket head cap screws,Swing arm pivot bolt (1) + removable index angle-lock pin bolt (1),2,10,Have,Hardware tracker,0.00,0.00,inventory: M4x50 socket head screw
-M4 hex nuts,Pivot bolt nut (1) + index lock pin nut (1),2,220,Have,Hardware tracker,0.00,0.00,inventory: M4 hex nut
-608ZZ ball bearings (owned),8x22x7 mm; 7 needed total (6 perimeter load rollers + 1 central pilot),3,3,Have,Hardware tracker,0.00,0.00,inventory: Bearings (608-series ABEC-9)
-608ZZ ball bearings (buy),8x22x7 mm double shielded; 4 more needed (YAMASO 20-pack leaves 16 spare),4,0,Buy,Amazon US (YAMASO 20-pack),6.99,6.99,https://www.amazon.com/dp/B0DYNNW8N8
-M3x10 socket head cap screws (buy),Walls to base (9) + motor posts to base (4) + bridge to posts (4) (100-pack 304 SS DIN912),17,0,Buy,Amazon US (100-pack 304 SS),8.99,8.99,https://www.amazon.com/dp/B0CR9WQTH9
-Size #33 rubber band (buy),Loads the clip-in sliding phone jaw (Alliance 1/4 lb box ~150 bands; skip if on hand),1,0,Buy,Amazon US (Alliance Rubber #33),5.68,5.68,https://www.amazon.com/dp/B008X09PGO
-Smartphone,Camera (BLE Volume-Up shutter),1,1,Have,Own phone,0.00,0.00,
-,,,,,Amazon US shipping (est. non-Prime standard under $35; $0.00 with Prime),,6.99,
-,,,,,BUY SUBTOTAL (items),,21.66,
-,,,,,ALL-IN TOTAL TO BUY (items + est. non-Prime shipping; excl. tax),,28.65,
-OPTIONAL: LightingWill 12V 2A 5.5x2.1 mm wall adapter,Only if not using the owned 9-12.6 V battery pack,,,Optional,Amazon US,7.88,7.88,https://www.amazon.com/dp/B01DM7H8FM
-OPTIONAL: HilBeliFU 200 pcs M3 set screw kit,Only if no spare GT2 grub screw,,,Optional,Amazon US,7.99,7.99,https://www.amazon.com/dp/B0FNMP23VL
+Printed parts (24 parts / 18 unique),"PLA on the Bambu P2S, 0.4 mm nozzle, no supports, about 1,390 g over 6 plates, up to 3 colors",1 set,Have,Have,Bambu Lab P2S + PLA,0.00,0.00,inventory: Bambu Lab P2S 3D printer; the tracker lists no filament quantity so check you have about 1.4 kg
+ArUco calibration mat,Print docs/calibration_mat_240mm.pdf at 100% scale on matte paper,1,Have,Have,Home printer + glue stick,0.00,0.00,docs/calibration_mat_240mm.pdf
+ESP32 DevKit V1 Type-C,Turntable controller and Bluetooth shutter,1,1,Have,Hardware tracker,0.00,0.00,inventory: ESP32 DEVKIT V1 TYPE-C
+NEMA 17 stepper,Drives the platter; pocket takes bodies up to 48 mm long,1,2,Have,Hardware tracker,0.00,0.00,inventory: NEMA 17 Motor
+A4988 stepper driver,1/16 microstep; Vref 0.40 V = 0.5 A on R100 boards,1,5,Have,Hardware tracker,0.00,0.00,inventory: Stepper Motor Driver
+LM2596 buck converter,12 V to 5.00 V for the ESP32,1,5,Have,Hardware tracker,0.00,0.00,inventory: LM2596 buck converter
+1000 uF / 25 V capacitor,Across A4988 VMOT and GND,1,10,Have,Hardware tracker,0.00,0.00,inventory: 1000 uF Capacitor
+DC barrel jack with wires,5.5 x 2.1 mm,1,1,Have,Hardware tracker,0.00,0.00,inventory: DC Barrel Jack to wires
+12 V battery pack,"KBT12-52A-01, 5200 mAh, 70 x 55 x 40 mm, 295 g; sits in the base and adds anti-tip weight",1,1,Have,Hardware tracker,0.00,0.00,inventory: 5A 9-12.6V Battery
+USB-A to USB-C cable,ESP32 to PC,1,1,Have,Hardware tracker,0.00,0.00,inventory: USB-A to USB-C Wire
+Dupont jumper wires,Signal and logic wiring,~20,1000,Have,Hardware tracker,0.00,0.00,inventory: Dupont Wires
+M2x20 socket head screw,Arm deck seam,1,20,Have,Hardware tracker,0.00,0.00,inventory: M2x20 socket head screw
+M3x8 socket head screw,Motor (4) + battery hatch (2) + camera stop (2),8,20,Have,Hardware tracker,0.00,0.00,inventory: M3x8 socket head screw
+M3x12 socket head screw,Base splice (8) + motor deck (4),12,20,Have,Hardware tracker,0.00,0.00,inventory: M3x12 socket head screw
+M3x18 socket head screw,Arm halves,4,20,Have,Hardware tracker,0.00,0.00,inventory: M3x18 socket head screw
+M3 grub screw,Pinion to motor shaft flat,1,see note,Have (reuse),Take one from a GT2 pulley,0.00,0.00,inventory: GT2 20-tooth pulley
+M4x30 socket head screw,Phone vise body to shoe,2,35,Have,Hardware tracker,0.00,0.00,inventory: M4x30 socket head screw
+M4x45 socket head screw,Arm pivot,1,10,Have,Hardware tracker,0.00,0.00,inventory: M4x45 socket head screw
+M4x50 socket head screw,Angle-lock bolt in the knob,1,10,Have,Hardware tracker,0.00,0.00,inventory: M4x50 socket head screw
+M3 hex nut,Captive in the splice bars,8,140,Have,Hardware tracker,0.00,0.00,inventory: M3 hex nut
+M4 hex nut,Pivot (1) + one captive at each angle (4),5,220,Have,Hardware tracker,0.00,0.00,inventory: M4 hex nut
+M2x6x3.2 heat-set insert,Arm deck seam,1,30,Have,Hardware tracker,0.00,0.00,inventory: M2x6x3.2 heat-set insert
+M3x6x4.2 heat-set insert,Motor posts (4) + hatch (2) + arm (4) + camera stop (2),12,30,Have,Hardware tracker,0.00,0.00,inventory: M3x6x4.2 heat-set insert
+M4x8x6 heat-set insert,Vise shoe,2,22,Have,Hardware tracker,0.00,0.00,inventory: M4x8x6 heat-set insert
+Dowel pin 6x30 mm,Lines up the base halves,2,25,Have,Hardware tracker,0.00,0.00,inventory: Dowel pin 6x30 mm stainless
+Dowel pin 2x10 mm,Keeps the clamp screw in the vise body,2,68,Have,Hardware tracker,0.00,0.00,inventory: Dowel pin 2x10 mm (uxcell)
+608ZZ ball bearing (owned),8 x 22 x 7 mm,3,3,Have,Hardware tracker,0.00,0.00,inventory: Bearings (608-series ABEC-9)
+608ZZ ball bearing (buy),4 more needed for 7 total; 20-pack,4,0,Buy,Amazon US (YAMASO 20-pack),6.99,6.99,https://www.amazon.com/dp/B0DYNNW8N8
+"1/4""-20 x 3/4"" hex bolt + 1/4""-20 hex nut","Bolt in the camera thumbwheel, nut in the phone vise shoe; plain hex head, not flanged",1 + 1,0,Buy,"Amazon US (Katuna 10 sets, 18-8 stainless)",5.99,5.99,https://www.amazon.com/dp/B0BXN8SJYS
+Adhesive EVA foam 2 mm,"Phone pads (5) and deck pad (1), cut with scissors",1 sheet,0,Buy,"Amazon US (MEARCOOH, ten 9 x 12 in sheets)",8.49,8.49,https://www.amazon.com/dp/B0CR17P5BX
+Adhesive rubber feet 12 x 2 mm,Under the base,6,0,Buy,Amazon US (PATIKIL 16-pack),8.49,8.49,https://www.amazon.com/dp/B0FN7B2N5K
+Phone or camera,"Phone 58 to 95 mm wide in its case, or a camera up to 750 g",1,1,Have,Own phone,0.00,0.00,
+,,,,,Amazon US shipping (standard under $35; $0.00 with Prime),,6.99,
+,,,,,BUY SUBTOTAL (items),,29.96,
+,,,,,ALL-IN TOTAL TO BUY (items + non-Prime shipping; before tax),,36.95,
+OPTIONAL: LightingWill 12V 2A 5.5x2.1 mm wall adapter,Only if not using the battery pack (price from the previous parts list; not rechecked),,,Optional,Amazon US,7.88,7.88,https://www.amazon.com/dp/B01DM7H8FM

@@ -1,32 +1,59 @@
-# Assembly Guide (Rev 2)
+# Assembly (Rev 3)
 
-![Build sequence and 4-plate layout](assembly_steps.png)
+The picture version is [ASSEMBLY_GUIDE.pdf](ASSEMBLY_GUIDE.pdf). Hardware is listed in [CAD/BOM.csv](../CAD/BOM.csv).
 
-## 1. Printing (`CAD/DesktopScanner_P2S_PLA_0.4.3mf`)
-- **Printer / material:** Bambu Lab P2S (256 × 256 mm plates), **all PLA** (Bambu PLA Basic), 0.4 mm nozzle, **supports OFF**.
-- **Layout:** **4 plates**, **25 watertight parts** (17 unique STLs), ~1,696 g estimated printed PLA (55% effective fill/walls):
-  - **Plate 1 (1 part):** `P_Base_Bottom_Plate` (252 × 252 mm)
-  - **Plate 2 (1 part):** `P_Platter_240mm` (Ø240 mm)
-  - **Plate 3 (8 parts):** `P_Swing_Arm` (diagonal), `P_Motor_Bridge_Plate`, `P_Electronics_Cover`, `P_Tower_Cheek` (×2), `P_Motor_Post` (×2), `P_Pinion_20T`
-  - **Plate 4 (15 parts):** `P_Stabilizer_Rail` (flat), `P_Wall_Back`, `P_Wall_Side` (×2), `P_Cradle_Backplate`, `P_Splice_Plate`, `P_Cradle_Sliding_Jaw`, `P_Lock_Knob`, `P_Roller_Axle_Pin` (×6), `P_Pilot_Pin`
-- **Recommended slicer settings:** 0.20 mm layers, 3 walls, 20% gyroid infill (4 walls / 40% infill for `P_Pinion_20T` and `P_Swing_Arm`). All hardware holes are modelled at nominal metric size (4.20 mm OD for M3 heat-set inserts); tune clearances with Bambu Studio XY hole compensation if needed.
+![Build sequence](assembly_steps.png)
 
-## 2. Heat-Set Inserts (27× M3×6×4.2)
-Press inserts flush with a soldering iron + M3 insert tip:
-- **Base bottom plate (14):** 9 around perimeter for walls, 4 for motor posts, 1 at front splice (`Y = -114 mm`).
-- **Stabilizer rail (5):** 1 at rear splice (`Y = -133 mm`), 4 for the twin tower cheek feet.
-- **Motor posts (4):** 2 in the top of each motor post for the motor bridge plate.
-- **Back wall (2):** 2 on the outside face for the bolt-on electronics cover.
-- **Cradle backplate (2):** 2 in the bottom edge for mounting to the swing arm.
+## Print
 
-## 3. Mechanical Build Sequence
-1. **Join base & anti-tip stabilizer rail:** Butt `P_Stabilizer_Rail` against the front edge of `P_Base_Bottom_Plate` and bolt `P_Splice_Plate` across the seam with 2× `M3×12` SHCS.
-2. **Motor posts, bridge & NEMA 17:** Bolt the 2× `P_Motor_Post` uprights to the base with 4× `M3×10` SHCS. Bolt the NEMA 17 stepper to the underside of `P_Motor_Bridge_Plate` with 4× `M3×8` SHCS, then bolt the bridge onto the posts with 4× `M3×10` SHCS.
-3. **Pinion & 7× 608ZZ bearings:** Slide `P_Pinion_20T` onto the NEMA 17 shaft and lock the M3 grub screw onto the D-flat. Press 1× `608ZZ` into the central pilot seat and mount 6× `608ZZ` perimeter load rollers on the 6× `P_Roller_Axle_Pin` pins.
-4. **Walls, electronics & rear cover:** Bolt 2× `P_Wall_Side` and 1× `P_Wall_Back` to the base with 9× `M3×10` SHCS. Wire the ESP32, A4988, LM2596, 1000 µF cap, and DC jack per [WIRING.md](WIRING.md) and bolt `P_Electronics_Cover` onto the rear opening with 2× `M3×8` SHCS.
-5. **Drop on the Ø240 mm platter:** Lower `P_Platter_240mm` so its 100T internal ring gear meshes with the 20T pinion and rests on the 6 perimeter rollers; drop `P_Pilot_Pin` into the center bearing. Print `docs/calibration_mat_240mm.pdf` at 100% scale (verify the 100 mm ruler), trim, and glue flat to the platter.
-6. **Tower cheeks, swing arm & clip-in phone cradle:**
-   - Bolt the 2× `P_Tower_Cheek` plates to the stabilizer rail with 4× `M3×12` SHCS.
-   - Pivot `P_Swing_Arm` between the cheeks on 1× `M4×50` SHCS + M4 nut (snug, not binding).
-   - Press/glue `P_Lock_Knob` onto the head of the second `M4×50` SHCS; slide it through any of the **4 elevation index holes (15°, 35°, 55°, 75°)** and thread the second M4 nut on the far side when locking for a pass.
-   - Bolt `P_Cradle_Backplate` to the arm end with 2× `M3×30` SHCS. Slide `P_Cradle_Sliding_Jaw` into the horizontal backplate slot and loop a single **`#33` rubber band** around the backplate peg and sliding-jaw rear peg. Pull the jaw open, drop the phone in, and release to clip it firmly in place.
+Open `CAD/DesktopScanner_P2S_PLA_0.4.3mf` in Bambu Studio. All PLA, 0.4 mm nozzle, 0.20 mm layers, no supports. Settings are stored in the file.
+
+![Print plates](plate_layout.png)
+
+| Plate | Parts | PLA | Time |
+|---|---|---|---|
+| 1 | Base front, 2 splice bars, motor deck | 376 g | 11.5 h |
+| 2 | Base rear | 351 g | 10.3 h |
+| 3 | Platter | 235 g | 7.9 h |
+| 4 | Two arm halves | 221 g | 9.5 h |
+| 5 | Phone vise, battery hatch | 157 g | 6.3 h |
+| 6 | Knobs, clamp screw, thumbwheel, camera stop, pinion, pins | 50 g | 2.8 h |
+
+Masses and times are slicer estimates.
+
+- **Print plate 6 first.** It is the cheapest check of your fits: try a bearing on an axle pin and the pinion on the motor shaft before the long plates.
+- **Clear the thin membranes.** Some stepped holes have a 0.2 mm skin so they print without support. Push the screw or a 3 mm drill through.
+- **Expect rough undersides on the base bridges.** The slicer flagged long bridges on both base halves. The widest is about 13 mm, inside the 30 mm Bambu gives for PLA.
+
+## Heat-set inserts
+
+| Where | Insert | Qty |
+|---|---|---|
+| Motor posts, inside the base | M3x6x4.2 | 4 |
+| Battery hatch screws | M3x6x4.2 | 2 |
+| Arm half | M3x6x4.2 | 4 |
+| Camera stop holes, under the arm deck | M3x6x4.2 | 2 |
+| Arm deck seam | M2x6x3.2 | 1 |
+| Vise shoe | M4x8x6 | 2 |
+
+Set them at about 225 °C and hold them flush until cool.
+
+## Build
+
+1. **Join the base.** Press two 6 x 30 mm dowels into one half and push the halves together. Drop eight M3 nuts into the two splice bars and pull them down with eight M3x12 screws from below.
+2. **Motor and pinion.** Bolt the motor under the deck with four M3x8. Bolt the deck to its posts with four M3x12. Slide the pinion on and tighten the grub screw onto the flat of the shaft.
+3. **Bearings.** Put six 608ZZ on the printed axle pins and drop them into the slotted posts. Press the seventh into the centre seat.
+4. **Electronics.** Set the regulator to 5.00 V before connecting the ESP32. Lay in the boards with the ESP32's USB socket at the rear wall. Wire from [WIRING.md](WIRING.md).
+5. **Platter.** Lower it onto the rollers with the pilot pin in the centre bearing. Turn it by hand until the teeth drop into mesh. Glue on the calibration mat, printed at 100%.
+6. **Battery and feet.** Slide the pack in from below, plug it into the power jack through the opening, hook the hatch and add two M3x8. Stick on the six 12 mm feet. For a wall adapter, mount the jack in the rear port instead; leave the pack in as weight, unplugged.
+7. **Arm.** Press the 1/4"-20 x 3/4" bolt into the thumbwheel. Trap the wheel between the arm halves, then add four M3x18 and one M2x20. The bolt should stand about 4.4 mm above the deck.
+8. **Hang the arm.** Put an M4x45 through the pivot with a nut, snug but free to swing. Press the M4x50 into the knob. Push it through the hole for your angle and turn it into the captive nut on the far side.
+9. **Phone vise.** Press a 1/4"-20 nut into the shoe and bolt the body to it with two M4x30. Slide the clamp screw in, lock it with two 2 x 10 mm pins, and wind the jaw on. Stick foam on the jaws, lips and ledge.
+
+## Swap the phone and the camera
+
+**Phone:** hook the vise over the back edge of the deck and turn the thumbwheel until it is snug. Open the jaw, stand the phone on the ledge, and turn the side knob until it is firm. Tug the phone before you let go.
+
+**Camera:** undo the thumbwheel and lift the vise off. Put foam on the deck, set the camera on it and turn the wheel into its tripod socket. Bolt on the camera stop with two M3x8 if the body can twist.
+
+**Changing the angle:** hold the arm with one hand before you pull the lock bolt. Without it the arm swings freely.

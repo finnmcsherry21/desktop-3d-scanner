@@ -1,43 +1,58 @@
-"""Shared metric (MMGS) parameters for the desktop photogrammetry scanner - Rev 2 (boxy, right-angle design)."""
-M = 1.5
-Z_PIN = 20
-Z_RING = 100
-BACKLASH = 0.30
-CD = M * (Z_RING - Z_PIN) / 2.0          # 60.0
-MOTOR_XY = (0.0, CD)                     # NEMA 17 on the +Y side (opposite the camera arm) = counterweight
+"""Rev 3 parameters, mm. World axes: X right, Y rear, Z up, platter axis at the origin, Z=0 on the desk.
+Arm frame: origin at the elevation pivot, U toward the user, V up at 0 deg. World = pivot + R(elevation) * (x, -U, V)."""
+# gears (unchanged from Rev 1/2)
+M, Z_PIN, Z_RING, BACKLASH = 1.5, 20, 100, 0.30
+CD = M * (Z_RING - Z_PIN) / 2            # 60.0
+MX, MY = 0.0, CD
+PIN_PHASE = 99.0                         # a pinion space faces the ring tooth on +Y
 
-# vertical stack (Z=0 = table)
-BASE_T = 10.0                             # bottom plate (10 mm: takes M3x6 heat-set inserts from the top)
-MOTOR_LEN = 48.0                          # longest common NEMA 17 body (covers 34-48 mm)
-DECK_Z0 = 58.0                            # underside of motor bridge plate = NEMA 17 mounting face
+# vertical stack
+FLOOR = 5.0
+MOT_Z0, MOT_FACE = 2.0, 50.0             # 48 mm body (longest common NEMA 17) in a floor pocket
 DECK_T = 5.0
-DECK_Z1 = DECK_Z0 + DECK_T                # 63.0
-HUB_Z0 = 63.5
-GEAR_Z0 = 66.5
-GEAR_T = 7.0
-GEAR_Z1 = GEAR_Z0 + GEAR_T                # 73.5
-PLAT_UNDER = GEAR_Z1                      # 73.5 platter underside / roller track
-PLAT_T = 10.0
-PLAT_TOP = PLAT_UNDER + PLAT_T            # 83.5
+HUB_Z0 = 52.8
+GEAR_Z0, GEAR_T = 61.0, 7.0
+PLAT_UNDER, PLAT_TOP = 68.5, 78.5
+BEZEL_TOP = 78.0
 PLAT_R = 120.0
-ROLLER_R = 98.0
-ROLLER_CZ = PLAT_UNDER - 11.0             # 62.5
-OBJ_CZ = PLAT_TOP + 109.0                 # 192.5 bowling-ball centre height
-PIVOT_Z = 124.0                           # arm pivot height (low clevis -> straight arm runs under the cradle)
-WALL_T = 8.0
-WALL_TOP = 70.0
+GROOVE = (55.5, 64.5, 74.7)              # annular relief that lets the motor shaft tip pass at every angle
+ROLLER_R, ROLLER_CZ = 98.0, PLAT_UNDER - 11.0
+ROLLERS_REAR, ROLLERS_FRONT = [35, 145, 185, 355], [235, 305]
 
-# base footprint
-BASE_HALF = 126.0                         # 252 x 252 bottom plate
-STAB_HALF_X = 50.0
-STAB_Y0, STAB_Y1 = -380.0, -126.0         # stabilizer rail (butts the bottom plate front edge)
-STAB_T = 10.0
+# base plan
+R_IN, R_OUT, R_PLINTH = 122.0, 127.0, 130.0
+PLINTH_H = 18.0
+NOSE_Y, NOSE_R, WAIST_R = -246.0, 46.0, 260.0
+SPLIT_Y = -46.0
+FEET = [(-26, -258), (26, -258), (-104, -12), (104, -12), (-70, 84), (70, 84)]   # 12 mm adhesive pads
+FOOT_R = 6.0
 
-# camera tower / arm
-TOWER_Y = -160.0                          # pivot axis (along X)
-CHEEK_X = (13.0, 19.0)                    # tower cheek inner/outer |X| (6 mm thick)
-CHEEK_T = 8.0
-ARM_T = 24.0                              # arm bar width in X (gap to cheeks 1.0 each side)
-IDX_R = 40.0
-ELEVATIONS = [15.0, 35.0, 55.0, 75.0]
-ARM_L = 240.0                             # pivot -> cradle backplate front face (screen side of phone)
+# yoke
+PY, PZ = -180.0, 62.0
+EAR_R, EAR_HW, SLOT_HW = 52.0, 25.4, 14.4
+IDX_R, IDX_TH = 40.0, 45.0
+ELEVATIONS = [15, 35, 55, 75]
+SLOT_Z, SLOT_YR = 30.0, -139.0
+
+# arm + camera deck (arm frame)
+ARM_HW = 14.0
+VD = 118.0                               # deck top
+DECK_U = (190.0, 243.0)
+DECK_HW = 28.0
+DECK_V0 = 108.5
+SCREW_U = 224.0                          # 1/4-20 axis
+BOLT_SEAT = 5.25                         # bolt head seat in the wheel: 4.4 mm proud of the deck, 4.9 mm tight (camera limit 5.5)
+
+# phone vise (arm frame)
+XF = -39.0                               # fixed jaw face
+W_MIN, W_MAX = 58.0, 95.0
+U_BODY = 243.4                           # body front face hooks over the deck rear edge
+U_PHONE = 268.0
+U_LIP = 287.1
+JAW_V = (71.0, 132.0)
+LEDGE_V = 61.0
+SCR_U, SCR_V = 255.7, 97.3               # clamp screw axis
+TONGUE = (18.0, 26.0, 60.0)
+PITCH = 4.0
+
+M3C, M4C, M3I, M4I = 3.4, 4.4, 4.2, 6.0  # clearance / heat-set insert holes

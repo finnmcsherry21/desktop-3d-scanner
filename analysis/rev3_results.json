@@ -1,0 +1,365 @@
+{
+ "tipping": [
+  {
+   "elevation": 15,
+   "device": "phone",
+   "device_g": 300.0,
+   "total_g": 2475,
+   "com_mm": [
+    -0.8,
+    -128.8,
+    83.2
+   ],
+   "front_margin_mm": 135.2,
+   "nearest_edge_mm": 69.1,
+   "device_com_mm": [
+    -0.4,
+    -407.6,
+    270.4
+   ],
+   "push_down_to_tip_N": 22.9,
+   "pull_forward_to_tip_N": 12.1
+  },
+  {
+   "elevation": 35,
+   "device": "phone",
+   "device_g": 300.0,
+   "total_g": 2475,
+   "com_mm": [
+    -0.8,
+    -111.4,
+    99.4
+   ],
+   "front_margin_mm": 152.6,
+   "nearest_edge_mm": 74.4,
+   "device_com_mm": [
+    -0.4,
+    -322.6,
+    335.7
+   ],
+   "push_down_to_tip_N": 63.2,
+   "pull_forward_to_tip_N": 11.0
+  },
+  {
+   "elevation": 55,
+   "device": "phone",
+   "device_g": 300.0,
+   "total_g": 2475,
+   "com_mm": [
+    -0.8,
+    -89.5,
+    108.6
+   ],
+   "front_margin_mm": 174.5,
+   "nearest_edge_mm": 81.0,
+   "device_com_mm": [
+    -0.4,
+    -220.4,
+    368.0
+   ],
+   "push_down_to_tip_N": null,
+   "pull_forward_to_tip_N": 11.5
+  },
+  {
+   "elevation": 75,
+   "device": "phone",
+   "device_g": 300.0,
+   "total_g": 2475,
+   "com_mm": [
+    -0.8,
+    -65.7,
+    109.8
+   ],
+   "front_margin_mm": 198.3,
+   "nearest_edge_mm": 88.2,
+   "device_com_mm": [
+    -0.4,
+    -113.3,
+    363.3
+   ],
+   "push_down_to_tip_N": null,
+   "pull_forward_to_tip_N": 13.3
+  },
+  {
+   "elevation": 15,
+   "device": "camera",
+   "device_g": 750.0,
+   "total_g": 2767,
+   "com_mm": [
+    -0.0,
+    -140.5,
+    103.3
+   ],
+   "front_margin_mm": 123.5,
+   "nearest_edge_mm": 66.3,
+   "device_com_mm": [
+    1.0,
+    -341.2,
+    262.9
+   ],
+   "push_down_to_tip_N": 43.4,
+   "pull_forward_to_tip_N": 12.8
+  },
+  {
+   "elevation": 35,
+   "device": "camera",
+   "device_g": 750.0,
+   "total_g": 2767,
+   "com_mm": [
+    -0.0,
+    -116.8,
+    118.6
+   ],
+   "front_margin_mm": 147.2,
+   "nearest_edge_mm": 73.4,
+   "device_com_mm": [
+    1.0,
+    -262.8,
+    305.9
+   ],
+   "push_down_to_tip_N": null,
+   "pull_forward_to_tip_N": 13.1
+  },
+  {
+   "elevation": 55,
+   "device": "camera",
+   "device_g": 750.0,
+   "total_g": 2767,
+   "com_mm": [
+    -0.0,
+    -89.4,
+    124.8
+   ],
+   "front_margin_mm": 174.6,
+   "nearest_edge_mm": 81.7,
+   "device_com_mm": [
+    1.0,
+    -174.4,
+    319.5
+   ],
+   "push_down_to_tip_N": null,
+   "pull_forward_to_tip_N": 14.8
+  },
+  {
+   "elevation": 75,
+   "device": "camera",
+   "device_g": 750.0,
+   "total_g": 2767,
+   "com_mm": [
+    -0.0,
+    -61.5,
+    121.4
+   ],
+   "front_margin_mm": 202.5,
+   "nearest_edge_mm": 90.2,
+   "device_com_mm": [
+    1.0,
+    -86.7,
+    302.0
+   ],
+   "push_down_to_tip_N": null,
+   "pull_forward_to_tip_N": 18.2
+  }
+ ],
+ "yaw_inertia": {
+  "kgm2": 0.0754,
+  "com_y_mm": -142.4
+ },
+ "tipping_no_battery_no_motor": [
+  {
+   "elevation": 15,
+   "device": "phone",
+   "device_g": 300.0,
+   "total_g": 1900,
+   "com_mm": [
+    -1.0,
+    -163.2,
+    100.6
+   ],
+   "front_margin_mm": 100.8,
+   "nearest_edge_mm": 58.5,
+   "device_com_mm": [
+    -0.4,
+    -407.6,
+    270.4
+   ],
+   "push_down_to_tip_N": 13.1,
+   "pull_forward_to_tip_N": 7.0
+  },
+  {
+   "elevation": 15,
+   "device": "camera",
+   "device_g": 750.0,
+   "total_g": 2192,
+   "com_mm": [
+    -0.0,
+    -173.3,
+    123.7
+   ],
+   "front_margin_mm": 90.7,
+   "nearest_edge_mm": 56.4,
+   "device_com_mm": [
+    1.0,
+    -341.2,
+    262.9
+   ],
+   "push_down_to_tip_N": 25.3,
+   "pull_forward_to_tip_N": 7.4
+  }
+ ],
+ "front_support_y": -264.0,
+ "index_pin": {
+  "moment_Nm": 1.49,
+  "pin_force_N": 37.3,
+  "bolt_shear_MPa": 2.26,
+  "arm_bearing_MPa": 0.38,
+  "ear_bearing_MPa": 1.17,
+  "camera_drop_from_hole_play_mm": 2.5
+ },
+ "clamp_mu_0.25": {
+  "clamp_force_N": 114,
+  "self_locking": true
+ },
+ "clamp_mu_0.4": {
+  "clamp_force_N": 75,
+  "self_locking": true
+ },
+ "phone_retention": {
+  "clamp_0.2Nm": {
+   "clamp_force_N": 46,
+   "slide_out_resistance_N": 23,
+   "safety_factor_vs_300g": 7.7,
+   "safety_factor_vs_2g_jolt": 3.9
+  },
+  "clamp_0.5Nm": {
+   "clamp_force_N": 114,
+   "slide_out_resistance_N": 57,
+   "safety_factor_vs_300g": 19.4,
+   "safety_factor_vs_2g_jolt": 9.7
+  }
+ },
+ "camera_retention": {
+  "wheel_torque_Nm": 0.3,
+  "preload_N": 236,
+  "camera_com_ahead_of_screw_mm": 16.3,
+  "tipping_moment_worst_Nmm": 279,
+  "holding_moment_Nmm": 4488,
+  "safety_factor": 16.1,
+  "screw_proud_mm": 4.4,
+  "screw_proud_tight_mm": 4.9,
+  "camera_limit_mm": 5.5
+ },
+ "jaw_tongue_MPa": 2.07,
+ "clearance": [
+  {
+   "device": "phone",
+   "elevation": 15,
+   "ball_218mm_gap": 86.4,
+   "max_height_d220_mm": null
+  },
+  {
+   "device": "phone",
+   "elevation": 35,
+   "ball_218mm_gap": 84.2,
+   "max_height_d220_mm": null
+  },
+  {
+   "device": "phone",
+   "elevation": 55,
+   "ball_218mm_gap": 71.7,
+   "max_height_d220_mm": null
+  },
+  {
+   "device": "phone",
+   "elevation": 75,
+   "ball_218mm_gap": 37.0,
+   "max_height_d220_mm": 218.3
+  },
+  {
+   "device": "camera",
+   "elevation": 15,
+   "ball_218mm_gap": 86.4,
+   "max_height_d220_mm": null
+  },
+  {
+   "device": "camera",
+   "elevation": 35,
+   "ball_218mm_gap": 84.2,
+   "max_height_d220_mm": null
+  },
+  {
+   "device": "camera",
+   "elevation": 55,
+   "ball_218mm_gap": 39.1,
+   "max_height_d220_mm": null
+  },
+  {
+   "device": "camera",
+   "elevation": 75,
+   "ball_218mm_gap": -36.7,
+   "max_height_d220_mm": 154.0
+  }
+ ],
+ "phone_view": [
+  {
+   "phone_length_mm": 147.0,
+   "clear_half_angle_deg": 41.8,
+   "main_camera_half_angle_deg": 36.9
+  },
+  {
+   "phone_length_mm": 163.0,
+   "clear_half_angle_deg": 47.9,
+   "main_camera_half_angle_deg": 36.9
+  }
+ ],
+ "optical_axis": [
+  {
+   "device": "phone 160 mm",
+   "elevation": 15,
+   "height_over_platter_at_centre": 141,
+   "platter_hit_y": 527
+  },
+  {
+   "device": "phone 160 mm",
+   "elevation": 35,
+   "height_over_platter_at_centre": 100,
+   "platter_hit_y": 143
+  },
+  {
+   "device": "phone 160 mm",
+   "elevation": 55,
+   "height_over_platter_at_centre": 73,
+   "platter_hit_y": 51
+  },
+  {
+   "device": "phone 160 mm",
+   "elevation": 75,
+   "height_over_platter_at_centre": 81,
+   "platter_hit_y": 22
+  },
+  {
+   "device": "camera",
+   "elevation": 15,
+   "height_over_platter_at_centre": 95,
+   "platter_hit_y": 353
+  },
+  {
+   "device": "camera",
+   "elevation": 35,
+   "height_over_platter_at_centre": 45,
+   "platter_hit_y": 65
+  },
+  {
+   "device": "camera",
+   "elevation": 55,
+   "height_over_platter_at_centre": -5,
+   "platter_hit_y": -4
+  },
+  {
+   "device": "camera",
+   "elevation": 75,
+   "height_over_platter_at_centre": -93,
+   "platter_hit_y": -25
+  }
+ ]
+}

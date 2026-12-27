@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Photo-based wiring schematic for the desktop 3D scanner turntable (Rev 2: zero overlapping wires).
+"""Photo-based wiring schematic for the desktop 3D scanner turntable (zero overlapping wires).
 
 Composites real board photos and routes colour-coded pad-to-pad wires with visibly spaced parallel runs.
 Pin map matches firmware/turntable_ble_shutter/turntable_ble_shutter.ino:
@@ -273,7 +273,7 @@ tag((1000, 1925), "+12 V POWER  (DC (+) -> LM IN+ -> 1000 uF (+) -> A4988 VMOT)"
 tag((1000, 1995), "MOTOR GND  (DC (-) -> LM IN- -> 1000 uF (-) -> A4988 GND)", COL["gnd"])
 tag((3100, 1445), "COIL 1 (1B/1A) & COIL 2 (2A/2B)", COL["coil1a"])
 
-d.text((W/2, 55), "Desktop 3D Scanner Turntable (Rev 2) — Photo-Based Wiring Schematic (Non-Overlapping)", font=font(46), fill=(20, 30, 50), anchor="mm")
+d.text((W/2, 55), "Desktop 3D Scanner Turntable (Rev 3) — Photo-Based Wiring Schematic (Non-Overlapping)", font=font(46), fill=(20, 30, 50), anchor="mm")
 d.text((W/2, 115), "Matches firmware/turntable_ble_shutter/turntable_ble_shutter.ino  |  GPIO26=STEP, GPIO27=DIR, GPIO25=EN, GPIO33=MS1-3  |  BLE shutter needs no wiring", font=font(27, False), fill=(60, 70, 90), anchor="mm")
 
 bx = boxes
