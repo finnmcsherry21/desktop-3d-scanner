@@ -280,14 +280,14 @@ bx = boxes
 title(((bx["LM"][0]+bx["LM"][2])/2, bx["LM"][1]-75), "LM2596 Buck (set OUT = 5.0 V first)")
 title(((bx["DC"][0]+bx["DC"][2])/2, bx["DC"][1]-25), "12 V DC Jack")
 title(((bx["ESP"][0]+bx["ESP"][2])/2, bx["ESP"][3]+125), "ESP32 DevKit V1 (USB to PC)")
-title(((bx["A"][0]+bx["A"][2])/2, bx["A"][1]-30), "A4988 Driver (set Vref ~ 0.6 V)")
+title(((bx["A"][0]+bx["A"][2])/2, bx["A"][1]-30), "A4988 Driver (set Vref 0.40 V)")
 title(((bx["NM"][0]+bx["NM"][2])/2, bx["NM"][1]-30), "NEMA 17 Stepper")
 title((bx["CAP"][2]+165, (bx["CAP"][1]+bx["CAP"][3])/2), "1000 uF / 25 V Cap")
 
 d.rounded_rectangle((60, 2060, W - 60, 2205), radius=14, fill=(235, 239, 246), outline=(180, 190, 205), width=2)
 d.text((100, 2092), "IMPORTANT SETUP NOTES:", font=font(25), fill=(180, 30, 40))
 d.text((100, 2130), "1) Adjust LM2596 trimpot to 5.00 V with a multimeter BEFORE connecting ESP32 VIN.   2) Place 1000 uF capacitor close to A4988 VMOT/GND (white stripe = -).", font=font(23, False), fill=(30, 40, 55))
-d.text((100, 2166), "3) Never disconnect the NEMA 17 while 12 V power is on.   4) Set A4988 Vref for ~0.8-1.0 A motor current (Vref ~ 0.64-0.80 V on R100 boards).", font=font(23, False), fill=(30, 40, 55))
+d.text((100, 2166), "3) Never disconnect the NEMA 17 while 12 V power is on.   4) Set A4988 Vref to 0.40 V = 0.5 A motor current (boards with R100 resistors).", font=font(23, False), fill=(30, 40, 55))
 
 canvas.save(OUT)
 print(f"SUCCESS: Saved non-overlapping wiring diagram to {OUT} ({OUT.stat().st_size} bytes)")

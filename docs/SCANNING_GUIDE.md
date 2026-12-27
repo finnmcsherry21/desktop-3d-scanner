@@ -6,7 +6,7 @@
 3. Check the install: `python pipeline/scan_to_mesh.py --self-test` → expect `SELF-TEST PASSED`.
 
 ## Capture
-1. Glue the calibration mat to the platter (see ASSEMBLY.md). Put the object in the centre, on the mat. Keep part of the marker ring visible from every angle.
+1. Glue the calibration mat to the platter (see ASSEMBLY.md). Put the object in the centre, on the mat. Keep part of the marker ring visible from every angle. Keep anything over about 0.7 kg within 80 mm of the centre, or the platter can lift off its rollers.
 2. Light: soft, diffuse, even light. Avoid glare, shadows and moving backgrounds. Matte the object if it is shiny or transparent (temporary scanning spray / dry shampoo).
 3. Lock phone exposure and focus (tap-and-hold / AE-AF lock). Use the main 1x lens, no digital zoom. Highest resolution JPEG.
 4. Connect ESP32 to the PC by USB and pair the phone with **"Scanner Turntable"**.

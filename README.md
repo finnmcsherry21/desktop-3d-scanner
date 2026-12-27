@@ -23,6 +23,7 @@ Automated motorized turntable + modular right-angle anti-tip frame + clip-in pho
 | `docs/assembly_iso.png`, `docs/assembly_steps.png` | Hero views (15° & 75°); 6-step build sequence + 4-plate layout |
 | `docs/calibration_mat_240mm.pdf/.png` | Printable 1:1 ArUco calibration mat |
 | `docs/electronics_wiring_photo.png` | Photo-based pad-to-pad wiring schematic (0 overlapping wires) |
+| `docs/ENGINEERING_ANALYSIS.md` | Stress, vibration, settling, heat, torque and power checks, with the scripts in `analysis/` |
 | `firmware/turntable_ble_shutter/` | ESP32 firmware (stepper + BLE shutter + USB serial CLI) |
 | `pipeline/scan_to_mesh.py` | Offline photo → metric STL/OBJ pipeline |
 | `scripts/` | Rev 2 CAD generator, exporter, renders, wiring generator, `cad_audit.json` |

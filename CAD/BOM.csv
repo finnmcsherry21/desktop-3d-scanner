@@ -3,7 +3,7 @@ Printed parts (25 instances / 17 unique),All PLA (Bambu PLA Basic) on Bambu P2S 
 ArUco calibration mat,Print docs/calibration_mat_240mm.pdf at 100% scale on matte letter paper,1,Have,Have,Home printer + glue stick,0.00,0.00,docs/calibration_mat_240mm.pdf
 ESP32 DevKit V1 Type-C,Turntable controller + BLE HID camera shutter,1,1,Have,Hardware tracker,0.00,0.00,inventory: ESP32 DEVKIT V1 TYPE-C
 NEMA 17 stepper motor,Bipolar 200 steps/rev 5 mm D-shaft 31 mm M3 pattern,1,2,Have,Hardware tracker,0.00,0.00,inventory: NEMA 17 Motor
-A4988 stepper driver,HiLetgo A4988 (set 1/16 microstep + Vref ~0.64-0.80 V),1,5,Have,Hardware tracker,0.00,0.00,inventory: Stepper Motor Driver
+A4988 stepper driver,HiLetgo A4988 (set 1/16 microstep + Vref 0.40 V = 0.5 A on R100 boards),1,5,Have,Hardware tracker,0.00,0.00,inventory: Stepper Motor Driver
 LM2596 buck converter,Step down 12 V to 5.00 V for ESP32 VIN,1,5,Have,Hardware tracker,0.00,0.00,inventory: LM2596 buck converter
 1000 uF / 25 V electrolytic capacitor,Decoupling across A4988 VMOT and GND,1,10,Have,Hardware tracker,0.00,0.00,inventory: 1000 uF Capacitor
 DC barrel jack to wires,5.5 x 2.1 mm input jack in rear bay,1,1,Have,Hardware tracker,0.00,0.00,inventory: DC Barrel Jack to wires

@@ -25,5 +25,5 @@
 1. **Set LM2596 to 5.00 V first:** Power the LM2596 from the 12 V source *without* the ESP32 connected, measure `OUT+`/`OUT-` with a multimeter, and turn the trimpot to **5.00 V**.
 2. **Place the 1000 µF / 25 V capacitor** as close as possible to A4988 `VMOT` and `GND` (white stripe = negative).
 3. **Identify NEMA 17 coil pairs** with a multimeter continuity beep: one continuous pair goes to `1A/1B`, the other pair to `2A/2B`. Never unplug the motor while 12 V is powered.
-4. **Set A4988 current limit (`Vref`):** Target ~0.8–1.0 A per coil (`Vref ≈ 0.64–0.80 V` on standard R100 sense-resistor boards).
-5. **Flash firmware:** Open `firmware/turntable_ble_shutter/turntable_ble_shutter.ino` in Arduino IDE, install **ESP32 BLE Keyboard** (T-vK), select **ESP32 Dev Module**, and upload over USB. Pair your phone via Bluetooth to **"Scanner Turntable"** — the BLE Volume-Up shutter needs no extra wiring.
+4. **Set A4988 current limit (`Vref`):** 0.5 A per coil, `Vref = 0.40 V` on boards with R100 sense resistors. Go to 0.64 V (0.8 A) only if the motor skips. Higher settings heat the PLA motor mount ([analysis](ENGINEERING_ANALYSIS.md)).
+5. **Flash firmware:** Open `firmware/turntable_ble_shutter/turntable_ble_shutter.ino` in Arduino IDE with the **esp32** board package 4.x (its BLE library is built in, nothing else to install), select **ESP32 Dev Module**, and upload over USB. Pair your phone via Bluetooth to **"Scanner Turntable"** — the BLE Volume-Up shutter needs no extra wiring.
