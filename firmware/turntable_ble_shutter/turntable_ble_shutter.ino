@@ -1,27 +1,36 @@
 /*
- * Desktop Photogrammetry 3D Scanner - ESP32 turntable controller + BLE HID camera shutter
+ * Desktop Photogrammetry 3D Scanner V5 - ESP32 turntable controller + BLE HID camera shutter
  * -------------------------------------------------------------------------------------
- * Board:   ESP32 DevKit V1 (Type-C), Arduino-ESP32 core 4.x (uses its built-in BLE library, nothing to install)
+ * Board:   ESP32 DevKit V1 (Type-C), Arduino-ESP32 core 4.x (uses built-in BLE library)
  * Driver:  A4988 stepper driver, 1/16 microstepping (MS1=MS2=MS3 = HIGH)
  * Motor:   NEMA 17, 200 full steps/rev, driving the platter through a 5:1 internal ring gear
  *          => 200 * 16 * 5 = 16,000 microsteps per platter revolution = 0.0225 deg / microstep
- * Shutter: BLE HID Consumer Control, Volume Up (works natively with the iOS and Android camera apps)
+ * Shutter: BLE HID Consumer Control, Volume Up (iOS & Android native camera apps)
  * Link:    USB serial CLI @ 115200 baud (the PC pipeline drives it over USB)
+ *
+ * V5 upgrades:
+ *   - Automatic +5.0 deg unidirectional backlash pre-wind before shot #1 in SCAN
+ *   - Live ABORT / STOP serial polling during settle/save delays and step moves
+ *   - Strict parameter validation (photos 4..360, settle 100..10000 ms, speed 1..60 deg/s)
+ *   - Safe startup (driver disabled on boot, 30 s idle auto-disable, fault auto-disable)
+ *   - VERSION, ZERO, PREWIND, ABORT/STOP commands
  *
  * CLI commands (newline terminated):
  *   PING                         -> PONG
- *   STEP <deg>                   rotate platter by <deg> (signed), waits until done -> OK STEP
+ *   VERSION                      -> VERSION desktop-3d-scanner V5.0
+ *   STEP <deg>                   rotate platter by <deg> (signed, clamped +-720) -> OK STEP
  *   SHUTTER                      send Volume Up press/release over BLE -> OK SHUTTER
- *   SCAN <photos> <settle_ms>    one full turn in <photos> steps; each step: move, settle, shutter
- *   SETTLE <ms>                  default settle delay before shutter
+ *   SCAN <photos> <settle_ms>    backlash pre-wind + full 360 deg turn in <photos> steps
+ *   ABORT / STOP                 immediately halt active move/scan and disable motor
+ *   SETTLE <ms>                  default settle delay before shutter (100..10000 ms)
+ *   SPEED <deg_per_s>            platter cruise speed (1.0..60.0 deg/s, default 20)
+ *   PREWIND <deg>                backlash take-up pre-wind before SCAN (0..30 deg, default 5.0)
+ *   ZERO                         reset logical position counter to 0 deg
  *   ENABLE / DISABLE             stepper driver enable (active LOW)
- *   SPEED <deg_per_s>            platter cruise speed (default 20)
- *   STATUS                       -> STATUS pos_deg=.. enabled=.. ble=.. settle_ms=..
+ *   STATUS                       -> STATUS fw=V5.0 pos_deg=.. enabled=.. ble=.. settle_ms=..
  *   HELP
  *
- * Motion choices come from docs/ENGINEERING_ANALYSIS.md: 0.45 deg/s stop speed, 40 deg/s2, 800 ms settle, motor off when idle.
- *
- * Wiring (see docs/electronics_wiring_photo.png):
+ * Wiring (see docs/wiring_to_mcu_V5.png):
  *   GPIO26 -> A4988 STEP, GPIO27 -> A4988 DIR, GPIO25 -> A4988 ENABLE, GPIO33 -> A4988 MS1/MS2/MS3
  */
 #include <Arduino.h>
@@ -30,23 +39,28 @@
 
 // ---------------- pins ----------------
 static const int PIN_STEP = 26;
-static const int PIN_DIR = 27;
-static const int PIN_EN = 25;
-static const int PIN_MS = 33;
+static const int PIN_DIR  = 27;
+static const int PIN_EN   = 25;
+static const int PIN_MS   = 33;
 
-// ---------------- kinematics ----------------
+// ---------------- kinematics & safety limits ----------------
+static const char* FW_VERSION = "V5.0";
 static const float MOTOR_FULL_STEPS = 200.0f;
 static const float MICROSTEPS = 16.0f;
 static const float GEAR_RATIO = 5.0f;             // 100T ring / 20T pinion
 static const float USTEPS_PER_PLATTER_REV = MOTOR_FULL_STEPS * MICROSTEPS * GEAR_RATIO;  // 16000
-static const float DEG_PER_USTEP = 360.0f / USTEPS_PER_PLATTER_REV;                     // 0.0225
+static const float DEG_PER_USTEP = 360.0f / USTEPS_PER_PLATTER_REV;                      // 0.0225
+static const float STOP_USTEPS_PER_S = 20.0f;     // 0.45 deg/s stop speed (smooth, zero jerk)
+static const uint32_t IDLE_OFF_MS = 30000;        // auto-disable after 30 s idle (protects PLA)
+static const float MAX_SPEED_DEG_S = 60.0f;
+static const float MIN_SPEED_DEG_S = 1.0f;
 
 // ---------------- BLE Volume Up key ----------------
-static const uint8_t HID_MAP[] = {          // one Consumer Control report, one button: Volume Increment
+static const uint8_t HID_MAP[] = {
   USAGE_PAGE(1), 0x0C, USAGE(1), 0x01, COLLECTION(1), 0x01, REPORT_ID(1), 0x01,
   LOGICAL_MINIMUM(1), 0x00, LOGICAL_MAXIMUM(1), 0x01, REPORT_SIZE(1), 0x01, REPORT_COUNT(1), 0x01,
   USAGE(1), 0xE9, HIDINPUT(1), 0x02,
-  REPORT_COUNT(1), 0x07, HIDINPUT(1), 0x03, // padding
+  REPORT_COUNT(1), 0x07, HIDINPUT(1), 0x03,
   END_COLLECTION(0)
 };
 BLECharacteristic volumeKey;
@@ -56,7 +70,7 @@ void bleBegin() {
   if (!BLE.begin("Scanner Turntable")) { Serial.println("ERR BLE init failed"); return; }
   BLESecurity sec = BLE.getSecurity();
   sec.setIOCapability(BLEIOCapability::NoInputNoOutput);
-  sec.setAuthenticationMode(true, false, true);     // bonded, no PIN, secure connections
+  sec.setAuthenticationMode(true, false, true);
   BLEServer server = BLE.createServer();
   server.onConnect([](BLEServer, const BLEConnInfo &) { bleConnected = true; });
   server.onDisconnect([](BLEServer, const BLEConnInfo &, uint8_t) { bleConnected = false; BLE.startAdvertising(); });
@@ -77,12 +91,12 @@ void bleBegin() {
 void volumeReport(uint8_t v) { volumeKey.setValue(&v, 1); volumeKey.notify(); }
 
 bool driverEnabled = false;
-long positionUsteps = 0;          // platter position in microsteps (mod not applied)
+bool abortRequested = false;
+long positionUsteps = 0;
 uint32_t settleMs = 800;
 float cruiseDegPerS = 20.0f;
 float accelDegPerS2 = 40.0f;
-static const float STOP_USTEPS_PER_S = 20.0f;     // 0.45 deg/s. The old 200 (4.5 deg/s) stopped a heavy part with a jerk
-static const uint32_t IDLE_OFF_MS = 30000;        // motor off after 30 s idle, so it does not cook the PLA posts
+float prewindDeg = 5.0f;          // unidirectional backlash take-up before shot #1
 uint32_t lastMoveMs = 0;
 
 void setEnabled(bool en) {
@@ -90,23 +104,53 @@ void setEnabled(bool en) {
   digitalWrite(PIN_EN, en ? LOW : HIGH);   // A4988 ENABLE is active LOW
 }
 
-// Smooth trapezoidal move of the platter by deltaUsteps microsteps.
-void moveUsteps(long delta) {
-  if (delta == 0) return;
-  if (!driverEnabled) { setEnabled(true); delay(20); }   // let the coil current settle
+// Poll serial for ABORT / STOP during delays or moves
+bool pollAbort() {
+  static String buf;
+  while (Serial.available()) {
+    char c = (char)Serial.read();
+    if (c == '\n' || c == '\r') {
+      buf.trim();
+      buf.toUpperCase();
+      if (buf == "ABORT" || buf == "STOP") abortRequested = true;
+      buf = "";
+    } else if (buf.length() < 32) {
+      buf += c;
+    }
+  }
+  return abortRequested;
+}
+
+bool delayAbortable(uint32_t ms) {
+  uint32_t t0 = millis();
+  while (millis() - t0 < ms) {
+    if (pollAbort()) return true;
+    delay(5);
+  }
+  return false;
+}
+
+// Smooth trapezoidal move of the platter by deltaUsteps microsteps. Returns false if aborted.
+bool moveUsteps(long delta) {
+  if (delta == 0) return true;
+  if (!driverEnabled) { setEnabled(true); delay(20); }
   digitalWrite(PIN_DIR, delta > 0 ? HIGH : LOW);
   delayMicroseconds(5);
   long n = labs(delta);
+  long dir = delta > 0 ? 1 : -1;
 
-  float vMax = cruiseDegPerS / DEG_PER_USTEP;      // usteps/s
-  float acc = accelDegPerS2 / DEG_PER_USTEP;       // usteps/s^2
-  float vMin = STOP_USTEPS_PER_S;                             // usteps/s start speed
-  // steps needed to accelerate to vMax
+  float vMax = cruiseDegPerS / DEG_PER_USTEP;
+  float acc = accelDegPerS2 / DEG_PER_USTEP;
+  float vMin = STOP_USTEPS_PER_S;
   long accelSteps = (long)((vMax * vMax - vMin * vMin) / (2.0f * acc));
   if (accelSteps < 1) accelSteps = 1;
   if (2 * accelSteps > n) accelSteps = n / 2;
 
   for (long i = 0; i < n; i++) {
+    if ((i & 63) == 0 && pollAbort()) {
+      setEnabled(false);
+      return false;
+    }
     float v;
     if (i < accelSteps) {
       v = sqrtf(vMin * vMin + 2.0f * acc * (float)i);
@@ -117,19 +161,22 @@ void moveUsteps(long delta) {
       v = vMax;
     }
     if (v < vMin) v = vMin;
-    uint32_t halfPeriod = (uint32_t)(500000.0f / v);  // half of step period in us
+    uint32_t halfPeriod = (uint32_t)(500000.0f / v);
     digitalWrite(PIN_STEP, HIGH);
     delayMicroseconds(halfPeriod);
     digitalWrite(PIN_STEP, LOW);
     delayMicroseconds(halfPeriod);
+    positionUsteps += dir;
   }
-  positionUsteps += delta;
   lastMoveMs = millis();
+  return true;
 }
 
-void rotatePlatterDeg(float deg) {
+bool rotatePlatterDeg(float deg) {
+  if (deg < -720.0f) deg = -720.0f;
+  if (deg >  720.0f) deg =  720.0f;
   long target = lroundf(deg / DEG_PER_USTEP);
-  moveUsteps(target);
+  return moveUsteps(target);
 }
 
 bool triggerShutter() {
@@ -142,27 +189,66 @@ bool triggerShutter() {
 
 void printStatus() {
   float posDeg = fmodf(positionUsteps * DEG_PER_USTEP, 360.0f);
-  Serial.printf("STATUS pos_deg=%.3f enabled=%d ble=%d settle_ms=%lu speed_deg_s=%.1f usteps_per_rev=%.0f\n",
-                posDeg, driverEnabled ? 1 : 0, bleConnected ? 1 : 0,
-                (unsigned long)settleMs, cruiseDegPerS, USTEPS_PER_PLATTER_REV);
+  if (posDeg < 0.0f) posDeg += 360.0f;
+  Serial.printf("STATUS fw=%s pos_deg=%.3f enabled=%d ble=%d settle_ms=%lu speed_deg_s=%.1f prewind_deg=%.1f usteps_per_rev=%.0f\n",
+                FW_VERSION, posDeg, driverEnabled ? 1 : 0, bleConnected ? 1 : 0,
+                (unsigned long)settleMs, cruiseDegPerS, prewindDeg, USTEPS_PER_PLATTER_REV);
 }
 
 void runScan(int photos, uint32_t settle) {
-  if (photos < 1) { Serial.println("ERR photos must be >= 1"); return; }
-  if (!bleConnected) { Serial.println("ERR BLE not connected (pair 'Scanner Turntable' with the phone)"); return; }
+  if (photos < 4 || photos > 360) {
+    Serial.println("ERR photos must be 4..360");
+    return;
+  }
+  if (settle < 100 || settle > 10000) {
+    Serial.println("ERR settle_ms must be 100..10000");
+    return;
+  }
+  if (!bleConnected) {
+    Serial.println("ERR BLE not connected - pair phone with 'Scanner Turntable' first");
+    return;
+  }
+  abortRequested = false;
   setEnabled(true);
+  delay(20);
+
+  // V5: unidirectional backlash take-up pre-wind before shot #1
+  if (prewindDeg > 0.0f) {
+    Serial.printf("PREWIND %.2f deg\n", prewindDeg);
+    if (!rotatePlatterDeg(prewindDeg)) {
+      Serial.println("ERR scan aborted during prewind");
+      return;
+    }
+  }
+
   float stepDeg = 360.0f / (float)photos;
   long start = positionUsteps;
-  // Absolute targets: 36 photos need 444.44 microsteps each. Rounding every step lost 0.36 deg per turn.
   auto target = [&](int k) { return start + lroundf(USTEPS_PER_PLATTER_REV * (float)k / (float)photos); };
-  Serial.printf("SCAN START photos=%d step_deg=%.4f settle_ms=%lu\n", photos, stepDeg, (unsigned long)settle);
+  Serial.printf("SCAN START photos=%d step_deg=%.4f settle_ms=%lu prewind_deg=%.1f\n",
+                photos, stepDeg, (unsigned long)settle, prewindDeg);
+
   for (int i = 0; i < photos; i++) {
-    delay(settle);
+    if (delayAbortable(settle)) {
+      setEnabled(false);
+      Serial.println("ERR scan aborted by user");
+      return;
+    }
     bool ok = triggerShutter();
     Serial.printf("SHOT %d/%d %s\n", i + 1, photos, ok ? "OK" : "BLE_LOST");
-    if (!ok) { setEnabled(false); Serial.println("ERR scan aborted"); return; }
-    delay(400);  // allow the phone to save the photo
-    moveUsteps(target(i + 1) - positionUsteps);   // the last move closes the turn exactly
+    if (!ok) {
+      setEnabled(false);
+      Serial.println("ERR scan aborted (BLE lost)");
+      return;
+    }
+    if (delayAbortable(400)) {
+      setEnabled(false);
+      Serial.println("ERR scan aborted by user");
+      return;
+    }
+    if (!moveUsteps(target(i + 1) - positionUsteps)) {
+      Serial.println("ERR scan aborted during move");
+      return;
+    }
   }
   setEnabled(false);
   Serial.println("SCAN DONE");
@@ -174,15 +260,25 @@ void handleLine(String line) {
   String cmd = line;
   String args = "";
   int sp = line.indexOf(' ');
-  if (sp > 0) { cmd = line.substring(0, sp); args = line.substring(sp + 1); }
+  if (sp > 0) { cmd = line.substring(0, sp); args = line.substring(sp + 1); args.trim(); }
   cmd.toUpperCase();
 
   if (cmd == "PING") {
     Serial.println("PONG");
+  } else if (cmd == "VERSION") {
+    Serial.printf("VERSION desktop-3d-scanner %s\n", FW_VERSION);
+  } else if (cmd == "ABORT" || cmd == "STOP") {
+    abortRequested = true;
+    setEnabled(false);
+    Serial.println("OK ABORT");
+  } else if (cmd == "ZERO") {
+    positionUsteps = 0;
+    Serial.println("OK ZERO");
   } else if (cmd == "STEP") {
+    abortRequested = false;
     float deg = args.toFloat();
-    rotatePlatterDeg(deg);
-    Serial.printf("OK STEP %.3f\n", deg);
+    if (rotatePlatterDeg(deg)) Serial.printf("OK STEP %.3f\n", deg);
+    else Serial.println("ERR STEP aborted");
   } else if (cmd == "SHUTTER") {
     delay(settleMs);
     if (triggerShutter()) Serial.println("OK SHUTTER");
@@ -195,12 +291,17 @@ void handleLine(String line) {
     if (sp2 > 0) settle = (uint32_t)args.substring(sp2 + 1).toInt();
     runScan(photos, settle);
   } else if (cmd == "SETTLE") {
-    settleMs = (uint32_t)args.toInt();
-    Serial.printf("OK SETTLE %lu\n", (unsigned long)settleMs);
+    uint32_t ms = (uint32_t)args.toInt();
+    if (ms >= 100 && ms <= 10000) { settleMs = ms; Serial.printf("OK SETTLE %lu\n", (unsigned long)settleMs); }
+    else Serial.println("ERR settle_ms must be 100..10000");
   } else if (cmd == "SPEED") {
     float v = args.toFloat();
-    if (v > 0.5f && v <= 90.0f) cruiseDegPerS = v;
-    Serial.printf("OK SPEED %.1f\n", cruiseDegPerS);
+    if (v >= MIN_SPEED_DEG_S && v <= MAX_SPEED_DEG_S) { cruiseDegPerS = v; Serial.printf("OK SPEED %.1f\n", cruiseDegPerS); }
+    else Serial.println("ERR speed must be 1..60 deg/s");
+  } else if (cmd == "PREWIND") {
+    float d = args.toFloat();
+    if (d >= 0.0f && d <= 30.0f) { prewindDeg = d; Serial.printf("OK PREWIND %.1f\n", prewindDeg); }
+    else Serial.println("ERR prewind must be 0..30 deg");
   } else if (cmd == "ENABLE") {
     setEnabled(true); lastMoveMs = millis(); Serial.println("OK ENABLE");
   } else if (cmd == "DISABLE") {
@@ -208,7 +309,7 @@ void handleLine(String line) {
   } else if (cmd == "STATUS") {
     printStatus();
   } else if (cmd == "HELP") {
-    Serial.println("PING | STEP <deg> | SHUTTER | SCAN <photos> <settle_ms> | SETTLE <ms> | SPEED <deg_s> | ENABLE | DISABLE | STATUS");
+    Serial.println("PING | VERSION | STEP <deg> | SHUTTER | SCAN <photos> <settle_ms> | ABORT | SETTLE <ms> | SPEED <deg_s> | PREWIND <deg> | ZERO | ENABLE | DISABLE | STATUS");
   } else {
     Serial.println("ERR unknown command (HELP)");
   }
@@ -224,9 +325,9 @@ void setup() {
   pinMode(PIN_MS, OUTPUT);
   digitalWrite(PIN_STEP, LOW);
   digitalWrite(PIN_MS, HIGH);    // MS1=MS2=MS3 high -> 1/16 microstepping
-  setEnabled(false);
+  setEnabled(false);             // Safe startup: driver disabled until move
   bleBegin();
-  Serial.println("READY desktop-scanner turntable + BLE shutter");
+  Serial.printf("READY desktop-scanner %s turntable + BLE shutter\n", FW_VERSION);
 }
 
 void loop() {

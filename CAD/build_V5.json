@@ -1,0 +1,24 @@
+{
+ "version": 5,
+ "groups": {
+  "Group_Bearings": 8,
+  "Group_Bolts": 33,
+  "Group_Electronics": 6,
+  "Group_Hardware_Motion": 4,
+  "Group_Inserts": 18,
+  "Group_Motors_Servos": 1,
+  "Group_Nuts": 14,
+  "Group_Printed_Housing": 4,
+  "Group_Printed_Moving": 14,
+  "Group_Printed_Structure": 8,
+  "Group_Reference": 4,
+  "Group_Seals_Pads": 12
+ },
+ "interference": {
+  "pairs_total": 25796,
+  "overlaps_total": 0
+ },
+ "parts_count": 22,
+ "total_printed_instances": 28,
+ "plates": 6
+}

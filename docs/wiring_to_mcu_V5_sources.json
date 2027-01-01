@@ -1,0 +1,63 @@
+{
+ "diagram": "/workspace/desktop-3d-scanner/docs/wiring_to_mcu_V5.png",
+ "wire_schedule_source": "/workspace/scanner-wiring-v4b/run18.py",
+ "parts": {
+  "ESP32 DOIT DevKit V1 30-pin": {
+   "kind": "real product photo",
+   "file": "docs/component_photos/esp32.png",
+   "source": "pan-tilt-light V3 photo (recorded in docs/component_photos/sources.json)",
+   "license": "not recorded with the source file"
+  },
+  "A4988 module": {
+   "kind": "real product photo, top-down",
+   "file": "tmp/a4988_side.png",
+   "source": "desktop-3d-scanner local board photo; related Pololu A4988 photo listed as scripts/board_photos/pololu_a4988.jpg",
+   "license": "not recorded with the source file"
+  },
+  "LM2596 buck module": {
+   "kind": "real product photo",
+   "file": "docs/component_photos/lm2596.png",
+   "source": "pan-tilt-light V3 photo",
+   "license": "not recorded with the source file"
+  },
+  "NEMA 17": {
+   "kind": "real product photo",
+   "file": "scripts/board_photos/nema17_commons.jpg",
+   "source": "Wikimedia Commons NEMA 17 photo (filename nema17_commons.jpg); earlier library note points to armv4-solidcraft/_work/photos/n17",
+   "license": "Wikimedia Commons, license not copied into the local file"
+  },
+  "2.1 mm DC jack": {
+   "kind": "real product photo, rear lugs",
+   "file": "scripts/board_photos/dcjack_adafruit_373.jpg",
+   "source": "Adafruit product 373 DC jack photo",
+   "license": "Adafruit product photo, license not recorded locally"
+  },
+  "1000 uF capacitor": {
+   "kind": "real product photo",
+   "file": "docs/component_photos/cap.png",
+   "source": "https://kitsguru.com 1000uF 25V capacitor",
+   "license": "retailer product photo, license not recorded"
+  },
+  "12 V battery pack": {
+   "kind": "real product photo",
+   "file": "docs/component_photos/batt12.png",
+   "source": "https://shopcdnalpha.grainajz.com 12V 5200mAh pack",
+   "license": "retailer product photo, license not recorded"
+  },
+  "WAGO 221 lever connectors": {
+   "kind": "real product photo, one bay tiled to 2-port (221-412) and 4-port (221-414), flipped so ports face down",
+   "file": "/workspace/cad-upgrade/elecphotos/lib/wago.png",
+   "source": "https://wago-p-001.sitecorecontenthub.cloud (WAGO 221 series)",
+   "license": "WAGO product image, license not recorded"
+  },
+  "SLP-RST shunt": {
+   "kind": "drawn 2-pin 2.54 mm shunt body with contacts to the SLP and RST pins",
+   "source": "drawn, not a photo",
+   "license": "n/a"
+  }
+ },
+ "corrections": [
+  "Routing fix (strict terminal-approach check): BATT, the battery pack's own cable, is now drawn only across the gap between the battery and DC jack photos instead of running into both photos. Motor lead L2 now goes over the top of L1 and drops straight into its lead end, so it no longer passes over the neighbouring L3 lead end."
+ ],
+ "strict_checker": "/workspace/wiring-standard/check_wiring.py"
+}

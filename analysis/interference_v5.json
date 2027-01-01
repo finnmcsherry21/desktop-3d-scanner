@@ -1,0 +1,39 @@
+{
+ "version": "V5",
+ "pairs_total": 25796,
+ "overlaps_total": 0,
+ "checks": {
+  "base_static": {
+   "pairs_tested": 3081,
+   "overlaps_mm3": []
+  },
+  "platter_spindle_internal": {
+   "pairs_tested": 15,
+   "overlaps_mm3": []
+  },
+  "platter_vs_base_static": {
+   "pairs_tested": 474,
+   "overlaps_mm3": []
+  },
+  "drive_vs_base_and_platter": {
+   "pairs_tested": 170,
+   "overlaps_mm3": []
+  },
+  "elevation_15deg": {
+   "pairs_tested": 5514,
+   "overlaps_mm3": []
+  },
+  "elevation_35deg": {
+   "pairs_tested": 5514,
+   "overlaps_mm3": []
+  },
+  "elevation_55deg": {
+   "pairs_tested": 5514,
+   "overlaps_mm3": []
+  },
+  "elevation_75deg": {
+   "pairs_tested": 5514,
+   "overlaps_mm3": []
+  }
+ }
+}

@@ -1,0 +1,81 @@
+V5 route check
+overlaps: 0
+wires passing through a component image: 0
+mid-wire T-junctions: 0
+Parallel centerline gaps under 16 px (still separated, not overlapping):
+  C- / W11 13.8 px
+  W4 / W7 10.0 px
+  J2 / J3 12.0 px
+  L2 / L3 10.0 px
+Checker: /workspace/wiring-v5/check_routes.py and /workspace/wiring-v5/check_stub.py
+
+Strict terminal-approach check (/workspace/wiring-standard/check_wiring.py):
+sc.npz
+wires through parts (strict): 0
+terminal approach crosses another pin: 0
+overlaps: 0
+parallel runs closer than 16 px: 3
+    ('C-', 'W11')
+    ('J2', 'J3')
+    ('W4', 'W7')
+T-junctions: 0
+endpoint errors: 0
+point crossings (allowed): 86
+Terminal approaches (strict: farthest point from pin must be <= nearest edge distance + 40 px):
+    {"wire": "W1", "end": "start", "pin": "DC.POS", "approach_len": 46, "farthest_from_pin": 46, "nearest_edge_dist": 46, "allowed_edge_dist": 46, "blocked_sides": [], "limit": 86}
+    {"wire": "W1", "end": "end", "pin": "L12.P1", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "W2", "end": "start", "pin": "DC.NEG", "approach_len": 34, "farthest_from_pin": 34, "nearest_edge_dist": 35, "allowed_edge_dist": 35, "blocked_sides": [], "limit": 75}
+    {"wire": "W2", "end": "end", "pin": "LG.P1", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "C+", "end": "start", "pin": "CAP.PLUS", "approach_len": 4, "farthest_from_pin": 4, "nearest_edge_dist": 5, "allowed_edge_dist": 5, "blocked_sides": [], "limit": 45}
+    {"wire": "C+", "end": "end", "pin": "L12.P3", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "C-", "end": "start", "pin": "CAP.MINUS", "approach_len": 4, "farthest_from_pin": 4, "nearest_edge_dist": 5, "allowed_edge_dist": 5, "blocked_sides": [], "limit": 45}
+    {"wire": "C-", "end": "end", "pin": "LG.P3", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "W3", "end": "start", "pin": "L12.P2", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "W3", "end": "end", "pin": "LM.IN+", "approach_len": 32, "farthest_from_pin": 32, "nearest_edge_dist": 33, "allowed_edge_dist": 33, "blocked_sides": [], "limit": 73}
+    {"wire": "W4", "end": "start", "pin": "LG.P2", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "W4", "end": "end", "pin": "LM.IN-", "approach_len": 91, "farthest_from_pin": 91, "nearest_edge_dist": 92, "allowed_edge_dist": 92, "blocked_sides": [], "limit": 132}
+    {"wire": "W5", "end": "start", "pin": "L12.P4", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "W5", "end": "end", "pin": "A.VMOT", "approach_len": 44, "farthest_from_pin": 44, "nearest_edge_dist": 42, "allowed_edge_dist": 42, "blocked_sides": [], "limit": 82}
+    {"wire": "W6", "end": "start", "pin": "LG.P4", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "W6", "end": "end", "pin": "A.GND_M", "approach_len": 42, "farthest_from_pin": 42, "nearest_edge_dist": 43, "allowed_edge_dist": 43, "blocked_sides": [], "limit": 83}
+    {"wire": "W7", "end": "start", "pin": "LM.OUT+", "approach_len": 51, "farthest_from_pin": 51, "nearest_edge_dist": 51, "allowed_edge_dist": 51, "blocked_sides": [], "limit": 91}
+    {"wire": "W7", "end": "end", "pin": "ESP.VIN", "approach_len": 36, "farthest_from_pin": 36, "nearest_edge_dist": 36, "allowed_edge_dist": 36, "blocked_sides": [], "limit": 76}
+    {"wire": "W8", "end": "start", "pin": "LM.OUT-", "approach_len": 34, "farthest_from_pin": 34, "nearest_edge_dist": 35, "allowed_edge_dist": 35, "blocked_sides": [], "limit": 75}
+    {"wire": "W8", "end": "end", "pin": "ESP.GND_B", "approach_len": 35, "farthest_from_pin": 35, "nearest_edge_dist": 36, "allowed_edge_dist": 36, "blocked_sides": [], "limit": 76}
+    {"wire": "W9", "end": "start", "pin": "ESP.3V3", "approach_len": 37, "farthest_from_pin": 37, "nearest_edge_dist": 38, "allowed_edge_dist": 38, "blocked_sides": [], "limit": 78}
+    {"wire": "W9", "end": "end", "pin": "A.VDD", "approach_len": 38, "farthest_from_pin": 38, "nearest_edge_dist": 39, "allowed_edge_dist": 39, "blocked_sides": [], "limit": 79}
+    {"wire": "W10", "end": "start", "pin": "ESP.GND_T", "approach_len": 37, "farthest_from_pin": 37, "nearest_edge_dist": 38, "allowed_edge_dist": 38, "blocked_sides": [], "limit": 78}
+    {"wire": "W10", "end": "end", "pin": "A.GND_L", "approach_len": 27, "farthest_from_pin": 27, "nearest_edge_dist": 28, "allowed_edge_dist": 28, "blocked_sides": [], "limit": 68}
+    {"wire": "W13", "end": "start", "pin": "ESP.D25", "approach_len": 35, "farthest_from_pin": 35, "nearest_edge_dist": 36, "allowed_edge_dist": 36, "blocked_sides": [], "limit": 76}
+    {"wire": "W13", "end": "end", "pin": "A.EN", "approach_len": 35, "farthest_from_pin": 35, "nearest_edge_dist": 36, "allowed_edge_dist": 36, "blocked_sides": [], "limit": 76}
+    {"wire": "W11", "end": "start", "pin": "ESP.D26", "approach_len": 35, "farthest_from_pin": 35, "nearest_edge_dist": 36, "allowed_edge_dist": 36, "blocked_sides": [], "limit": 76}
+    {"wire": "W11", "end": "end", "pin": "A.STP", "approach_len": 30, "farthest_from_pin": 30, "nearest_edge_dist": 30, "allowed_edge_dist": 30, "blocked_sides": [], "limit": 70}
+    {"wire": "W12", "end": "start", "pin": "ESP.D27", "approach_len": 35, "farthest_from_pin": 35, "nearest_edge_dist": 36, "allowed_edge_dist": 36, "blocked_sides": [], "limit": 76}
+    {"wire": "W12", "end": "end", "pin": "A.DIR", "approach_len": 33, "farthest_from_pin": 33, "nearest_edge_dist": 18, "allowed_edge_dist": 18, "blocked_sides": [], "limit": 58}
+    {"wire": "W14", "end": "start", "pin": "ESP.D33", "approach_len": 36, "farthest_from_pin": 36, "nearest_edge_dist": 36, "allowed_edge_dist": 36, "blocked_sides": [], "limit": 76}
+    {"wire": "W14", "end": "end", "pin": "LMS.P1", "approach_len": 36, "farthest_from_pin": 36, "nearest_edge_dist": 37, "allowed_edge_dist": 37, "blocked_sides": [], "limit": 77}
+    {"wire": "J2", "end": "start", "pin": "LMS.P2", "approach_len": 36, "farthest_from_pin": 36, "nearest_edge_dist": 37, "allowed_edge_dist": 37, "blocked_sides": [], "limit": 77}
+    {"wire": "J2", "end": "end", "pin": "A.MS3", "approach_len": 33, "farthest_from_pin": 33, "nearest_edge_dist": 34, "allowed_edge_dist": 34, "blocked_sides": [], "limit": 74}
+    {"wire": "J3", "end": "start", "pin": "LMS.P3", "approach_len": 36, "farthest_from_pin": 36, "nearest_edge_dist": 37, "allowed_edge_dist": 37, "blocked_sides": [], "limit": 77}
+    {"wire": "J3", "end": "end", "pin": "A.MS2", "approach_len": 31, "farthest_from_pin": 31, "nearest_edge_dist": 32, "allowed_edge_dist": 32, "blocked_sides": [], "limit": 72}
+    {"wire": "J4", "end": "start", "pin": "LMS.P4", "approach_len": 36, "farthest_from_pin": 36, "nearest_edge_dist": 37, "allowed_edge_dist": 37, "blocked_sides": [], "limit": 77}
+    {"wire": "J4", "end": "end", "pin": "A.MS1", "approach_len": 33, "farthest_from_pin": 33, "nearest_edge_dist": 33, "allowed_edge_dist": 33, "blocked_sides": [], "limit": 73}
+    {"wire": "M1", "end": "start", "pin": "A.1B", "approach_len": 40, "farthest_from_pin": 40, "nearest_edge_dist": 41, "allowed_edge_dist": 41, "blocked_sides": [], "limit": 81}
+    {"wire": "M1", "end": "end", "pin": "S1.P1", "approach_len": 25, "farthest_from_pin": 25, "nearest_edge_dist": 25, "allowed_edge_dist": 26, "blocked_sides": [], "limit": 65}
+    {"wire": "M2", "end": "start", "pin": "A.1A", "approach_len": 39, "farthest_from_pin": 39, "nearest_edge_dist": 40, "allowed_edge_dist": 40, "blocked_sides": [], "limit": 80}
+    {"wire": "M2", "end": "end", "pin": "S2.P1", "approach_len": 25, "farthest_from_pin": 25, "nearest_edge_dist": 25, "allowed_edge_dist": 26, "blocked_sides": [], "limit": 65}
+    {"wire": "M3", "end": "start", "pin": "A.2A", "approach_len": 43, "farthest_from_pin": 43, "nearest_edge_dist": 44, "allowed_edge_dist": 44, "blocked_sides": [], "limit": 84}
+    {"wire": "M3", "end": "end", "pin": "S3.P1", "approach_len": 25, "farthest_from_pin": 25, "nearest_edge_dist": 25, "allowed_edge_dist": 26, "blocked_sides": [], "limit": 65}
+    {"wire": "M4", "end": "start", "pin": "A.2B", "approach_len": 44, "farthest_from_pin": 44, "nearest_edge_dist": 45, "allowed_edge_dist": 45, "blocked_sides": [], "limit": 85}
+    {"wire": "M4", "end": "end", "pin": "S4.P1", "approach_len": 25, "farthest_from_pin": 25, "nearest_edge_dist": 25, "allowed_edge_dist": 26, "blocked_sides": [], "limit": 65}
+    {"wire": "L1", "end": "start", "pin": "S1.P2", "approach_len": 24, "farthest_from_pin": 24, "nearest_edge_dist": 24, "allowed_edge_dist": 24, "blocked_sides": [], "limit": 64}
+    {"wire": "L1", "end": "end", "pin": "NM.L1", "approach_len": 202, "farthest_from_pin": 202, "nearest_edge_dist": 192, "allowed_edge_dist": 192, "blocked_sides": [], "limit": 232}
+    {"wire": "L2", "end": "start", "pin": "S2.P2", "approach_len": 24, "farthest_from_pin": 24, "nearest_edge_dist": 24, "allowed_edge_dist": 24, "blocked_sides": [], "limit": 64}
+    {"wire": "L2", "end": "end", "pin": "NM.L2", "approach_len": 231, "farthest_from_pin": 193, "nearest_edge_dist": 189, "allowed_edge_dist": 209, "blocked_sides": [[-1, 0]], "limit": 229}
+    {"wire": "L3", "end": "start", "pin": "S3.P2", "approach_len": 24, "farthest_from_pin": 24, "nearest_edge_dist": 24, "allowed_edge_dist": 24, "blocked_sides": [], "limit": 64}
+    {"wire": "L3", "end": "end", "pin": "NM.L3", "approach_len": 180, "farthest_from_pin": 180, "nearest_edge_dist": 181, "allowed_edge_dist": 181, "blocked_sides": [], "limit": 221}
+    {"wire": "L4", "end": "start", "pin": "S4.P2", "approach_len": 24, "farthest_from_pin": 24, "nearest_edge_dist": 24, "allowed_edge_dist": 24, "blocked_sides": [], "limit": 64}
+    {"wire": "L4", "end": "end", "pin": "NM.L4", "approach_len": 157, "farthest_from_pin": 157, "nearest_edge_dist": 158, "allowed_edge_dist": 158, "blocked_sides": [], "limit": 198}
+RESULT: PASS
+
+Routing fix (strict terminal-approach check): BATT, the battery pack's own cable, is now drawn only across the gap between the battery and DC jack photos instead of running into both photos. Motor lead L2 now goes over the top of L1 and drops straight into its lead end, so it no longer passes over the neighbouring L3 lead end.

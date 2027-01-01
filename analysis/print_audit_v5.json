@@ -1,0 +1,332 @@
+{
+ "P_Base_Front_V5": {
+  "qty": 1,
+  "walls": 4,
+  "infill": 20,
+  "plate": 1,
+  "size_mm": [
+   243.1,
+   245.9,
+   114.0
+  ],
+  "volume_cm3": 785.59,
+  "watertight": true,
+  "overhang_mm2": 1202.9,
+  "max_span_mm": 12.6
+ },
+ "P_Splice_Bar_V5": {
+  "qty": 2,
+  "walls": 4,
+  "infill": 30,
+  "plate": 1,
+  "size_mm": [
+   48.0,
+   32.0,
+   8.5
+  ],
+  "volume_cm3": 12.22,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Motor_Deck_V5": {
+  "qty": 1,
+  "walls": 4,
+  "infill": 30,
+  "plate": 1,
+  "size_mm": [
+   68.0,
+   50.0,
+   5.0
+  ],
+  "volume_cm3": 14.13,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Base_Rear_V5": {
+  "qty": 1,
+  "walls": 4,
+  "infill": 20,
+  "plate": 2,
+  "size_mm": [
+   260.0,
+   175.9,
+   78.0
+  ],
+  "volume_cm3": 541.24,
+  "watertight": true,
+  "overhang_mm2": 889.0,
+  "max_span_mm": 12.6
+ },
+ "P_Platter_240mm_V5": {
+  "qty": 1,
+  "walls": 4,
+  "infill": 25,
+  "plate": 3,
+  "size_mm": [
+   240.0,
+   239.9,
+   17.5
+  ],
+  "volume_cm3": 480.43,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Arm_R_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 40,
+  "plate": 4,
+  "size_mm": [
+   154.5,
+   267.0,
+   28.0
+  ],
+  "volume_cm3": 147.1,
+  "watertight": true,
+  "overhang_mm2": 132.4,
+  "max_span_mm": 2.7
+ },
+ "P_Arm_L_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 40,
+  "plate": 4,
+  "size_mm": [
+   154.5,
+   267.0,
+   28.0
+  ],
+  "volume_cm3": 147.57,
+  "watertight": true,
+  "overhang_mm2": 195.7,
+  "max_span_mm": 3.3
+ },
+ "P_Battery_Hatch_V5": {
+  "qty": 1,
+  "walls": 3,
+  "infill": 20,
+  "plate": 5,
+  "size_mm": [
+   77.3,
+   81.7,
+   10.0
+  ],
+  "volume_cm3": 25.47,
+  "watertight": true,
+  "overhang_mm2": 498.2,
+  "max_span_mm": 6.4
+ },
+ "P_Vise_Body_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 40,
+  "plate": 5,
+  "size_mm": [
+   77.0,
+   48.7,
+   68.0
+  ],
+  "volume_cm3": 84.38,
+  "watertight": true,
+  "overhang_mm2": 257.0,
+  "max_span_mm": 5.0
+ },
+ "P_Vise_Jaw_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 40,
+  "plate": 5,
+  "size_mm": [
+   61.0,
+   48.7,
+   72.0
+  ],
+  "volume_cm3": 48.62,
+  "watertight": true,
+  "overhang_mm2": 237.7,
+  "max_span_mm": 1.7
+ },
+ "P_Vise_Shoe_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 50,
+  "plate": 5,
+  "size_mm": [
+   38.0,
+   36.0,
+   12.0
+  ],
+  "volume_cm3": 13.53,
+  "watertight": true,
+  "overhang_mm2": 95.4,
+  "max_span_mm": 3.7
+ },
+ "P_Clamp_Screw_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 50,
+  "plate": 6,
+  "size_mm": [
+   27.5,
+   27.5,
+   75.0
+  ],
+  "volume_cm3": 11.14,
+  "watertight": true,
+  "overhang_mm2": 714.6,
+  "max_span_mm": 1.4
+ },
+ "P_Lock_Knob_V5": {
+  "qty": 1,
+  "walls": 4,
+  "infill": 40,
+  "plate": 6,
+  "size_mm": [
+   29.6,
+   29.6,
+   13.0
+  ],
+  "volume_cm3": 7.66,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Thumbwheel_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 50,
+  "plate": 6,
+  "size_mm": [
+   33.7,
+   33.7,
+   15.4
+  ],
+  "volume_cm3": 8.77,
+  "watertight": true,
+  "overhang_mm2": 110.6,
+  "max_span_mm": 11.3
+ },
+ "P_Camera_Stop_V5": {
+  "qty": 1,
+  "walls": 4,
+  "infill": 40,
+  "plate": 6,
+  "size_mm": [
+   56.0,
+   47.5,
+   17.7
+  ],
+  "volume_cm3": 8.2,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Pinion_20T_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 50,
+  "plate": 6,
+  "size_mm": [
+   32.7,
+   32.7,
+   15.2
+  ],
+  "volume_cm3": 6.0,
+  "watertight": true,
+  "overhang_mm2": 12.4,
+  "max_span_mm": 1.9
+ },
+ "P_Pilot_Pin_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 100,
+  "plate": 6,
+  "size_mm": [
+   11.4,
+   11.4,
+   28.1
+  ],
+  "volume_cm3": 1.3,
+  "watertight": true,
+  "overhang_mm2": 52.5,
+  "max_span_mm": 1.7
+ },
+ "P_Bearing_Cap_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 100,
+  "plate": 6,
+  "size_mm": [
+   43.0,
+   29.0,
+   3.5
+  ],
+  "volume_cm3": 1.99,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Inner_Spacer_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 100,
+  "plate": 6,
+  "size_mm": [
+   11.4,
+   11.4,
+   5.0
+  ],
+  "volume_cm3": 0.24,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Outer_Spacer_V5": {
+  "qty": 1,
+  "walls": 5,
+  "infill": 100,
+  "plate": 6,
+  "size_mm": [
+   21.8,
+   21.8,
+   5.0
+  ],
+  "volume_cm3": 0.53,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Axle_Pin_V5": {
+  "qty": 6,
+  "walls": 5,
+  "infill": 100,
+  "plate": 6,
+  "size_mm": [
+   7.9,
+   7.9,
+   16.0
+  ],
+  "volume_cm3": 0.79,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ },
+ "P_Fit_Coupon_V5": {
+  "qty": 1,
+  "walls": 4,
+  "infill": 25,
+  "plate": 6,
+  "size_mm": [
+   114.0,
+   32.0,
+   11.5
+  ],
+  "volume_cm3": 19.48,
+  "watertight": true,
+  "overhang_mm2": 0,
+  "max_span_mm": 0.0
+ }
+}

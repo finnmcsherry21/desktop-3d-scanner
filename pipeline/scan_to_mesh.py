@@ -74,12 +74,12 @@ def ingest_photos(src: Path, dst: Path) -> list[Path]:
 # ----------------------------------------------------------------------------------------------
 # ArUco metric scale
 # ----------------------------------------------------------------------------------------------
-def marker_ring_layout() -> dict[int, np.ndarray]:
+def marker_ring_layout(ruler_mm: float = RULER_LENGTH_MM) -> dict[int, np.ndarray]:
     """Marker ID -> centre (x, y) in mm on the mat (ID 0 at +Y/top, clockwise as printed)."""
     layout = {}
     for i in range(N_MARKERS):
         a = math.radians(90.0 - i * 360.0 / N_MARKERS)
-        layout[i] = np.array([MARKER_RING_RADIUS_MM * math.cos(a), MARKER_RING_RADIUS_MM * math.sin(a)])
+        layout[i] = np.array([(MARKER_RING_RADIUS_MM * (ruler_mm / RULER_LENGTH_MM)) * math.cos(a), (MARKER_RING_RADIUS_MM * (ruler_mm / RULER_LENGTH_MM)) * math.sin(a)])
     return layout
 
 
@@ -122,7 +122,7 @@ def scale_from_marker_distances(points3d: dict[int, np.ndarray]) -> tuple[float,
     Uses all pairwise distances between known markers vs. their true distances on the R=102 mm ring.
     Returns (scale_mm_per_unit, rms_mm, n_pairs).
     """
-    layout = marker_ring_layout()
+    layout = marker_ring_layout(float(os.environ.get("SCAN_RULER_MM", RULER_LENGTH_MM)))
     ids = sorted(i for i in points3d if i in layout)
     num, den, pairs = 0.0, 0.0, []
     for a in range(len(ids)):
@@ -470,6 +470,7 @@ def main(argv=None) -> int:
     ap.add_argument("--engine", choices=["colmap", "meshroom"], default="colmap")
     ap.add_argument("--colmap-bin", default="colmap")
     ap.add_argument("--meshroom-bin", default="meshroom_batch")
+    ap.add_argument("--measured-ruler-mm", type=float, default=RULER_LENGTH_MM, help="Caliper-measured length of the 100 mm bar on the printed mat (default 100.0)")
     ap.add_argument("--sparse-only", action="store_true", help="skip dense stereo (exports point cloud)")
     ap.add_argument("--port", default=None, help="ESP32 serial port, or 'auto' to capture first")
     ap.add_argument("--photos-per-pass", type=int, default=36)
@@ -480,6 +481,7 @@ def main(argv=None) -> int:
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
+    os.environ["SCAN_RULER_MM"] = str(args.measured_ruler_mm)
     if args.self_test:
         return self_test()
     if args.port:

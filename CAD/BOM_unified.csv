@@ -1,0 +1,38 @@
+Item,Part_Name,Spec_or_MPN,Category,Qty,Owned_in_Tracker,Supplier,Product_URL,Unit_Price_USD,Ext_Price_USD,Est_Shipping_USD,Est_Delivery_Days,Notes
+1,608ZZ ball bearing (buy),8 x 22 x 7 mm double-shielded (5 more needed for 8 total; 20-pack),Bearings,5,No,amazon.com,https://www.amazon.com/dp/B0DYNNW8N8,6.99,6.99,not stated,not stated,Buy; Amazon US (YAMASO 20-pack; 3 owned + 5 from pack = 8 total)
+2,"1/4""-20 x 3/4"" hex bolt + 1/4""-20 hex nut","304 stainless steel, 10 sets (bolt in thumbwheel, nut in phone vise shoe)",Fasteners,1 + 1,No,amazon.com,https://www.amazon.com/dp/B08D8Z9VWK,8.99,8.99,not stated,not stated,Buy; Amazon US (EASTLO 10-set kit, plain hex head)
+3,Adhesive EVA foam 2 mm,"Black 9 x 12 in sticky EVA sheets, 10-pack (cut 5 phone pads + 1 deck pad)",Pads,1 sheet,No,amazon.com,https://www.amazon.com/dp/B0CR17P5BX,8.49,8.49,not stated,not stated,Buy; Amazon US (MEARCOOH 10-sheet pack)
+4,Adhesive rubber feet 12 x 2 mm,"Non-slip round adhesive rubber pads, 16-pack (6 used under base)",Pads,6,No,lowes.com,https://www.lowes.com/pd/PATIKIL-Non-Slip-Furniture-Pads-1-2inch-12mm-x-2mm-16pcs-Adhesive-Backed-Round-Rubber-Feet-Anti-Scratch-Rubber-Furniture-Grippers-for-Hardwood-Floor-Electronics-Bed-Drawers-DIY/8328366,11.49,11.49,not stated,not stated,Buy; Lowes US (PATIKIL 16-pack, live price checked Jan 1 2027)
+5,Printed parts V5 (28 instances / 22 unique),"PLA on Bambu P2S, 0.4 mm nozzle, no supports, ~1,430 g over 6 plates (incl. Fit Coupon)",Printed,1 set,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Bambu Lab P2S + PLA
+6,ArUco calibration mat,"Print docs/calibration_mat_240mm.pdf at 100% scale on matte paper, verify 100 mm bar with calipers",Calibration,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Home printer + glue stick
+7,ESP32 DevKit V1 Type-C,30-pin ESP32-WROOM-32 turntable controller & BLE HID shutter,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=1
+8,NEMA 17 stepper motor,"1.8 deg (200 steps/rev), 5 mm D-shaft, body up to 48 mm",Motors,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=2
+9,A4988 stepper driver,"HiLetgo A4988, 1/16 microstep, Vref 0.40 V = 0.5 A (R100 sense)",Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=5
+10,LM2596 buck converter,"12 V to 5.00 V preset for ESP32 VIN (verify before connecting)",Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=5
+11,1000 uF / 25 V electrolytic capacitor,Allecin 10x17 mm across A4988 VMOT and GND,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=10
+12,DC barrel jack with wires,5.5 x 2.1 mm panel-mount jack,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=1
+13,12 V Li-ion battery pack,"KBT12-52A-01, 5200 mAh, 58 Wh, 295 g (anti-tip base ballast)",Power,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=1
+14,12AWG inline blade fuse holder,"Standard ATO/ATC inline holder on 12 V battery + lead (V5 safety addition)",Power,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=4
+15,5A ATO blade fuse,"5 A automotive blade fuse in inline holder (V5 short-circuit protection)",Power,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=5
+16,WAGO 221-style lever wire connectors,"3x 4-port (12V, GND, MS) + 4x 2-port (motor coils); xalxmaw kit",Electronics,7,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory (1:4 qty=2, 1:5 qty=2, 1:2 qty=6)
+17,USB-A to USB-C cable,ESP32 to PC serial link & flashing,Electronics,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=1
+18,Dupont jumper wires + 20 AWG hookup wire,Signal jumpers (F-F/M-F) + 20 AWG power leads,Electronics,~20,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=1000
+19,608ZZ ball bearing (owned),8 x 22 x 7 mm ABEC-9,Bearings,3,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=3
+20,M2x20 socket head screw,Arm deck seam (12.9 alloy steel),Fasteners,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=20
+21,M3x8 socket head screw,"Motor (4) + battery hatch (2) + camera stop (2) + V5 bearing cap (2)",Fasteners,10,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=20
+22,M3x12 socket head screw,"Base splice (8) + motor deck (4)",Fasteners,12,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=20
+23,M3x18 socket head screw,Arm halves,Fasteners,4,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=20
+24,M3 grub screw,Pinion to motor shaft D-flat,Fasteners,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have (reuse from GT2 pulley)
+25,M4x30 socket head screw,Phone vise body to shoe,Fasteners,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=35
+26,M4x40 socket head screw,"V5 retained center spindle bolt (from underneath into platter hub)",Fasteners,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=15
+27,M4x45 socket head screw,Arm pivot,Fasteners,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=10
+28,M4x50 socket head screw,Angle-lock bolt in lock knob,Fasteners,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=10
+29,M3 hex nut,Captive in splice bars,Fasteners,8,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=140
+30,M4 hex nut,"Pivot (1) + captive at each elevation station (4)",Fasteners,5,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=220
+31,M4 flat washer,"9 mm OD x 0.8 mm DIN 125 (under V5 lower 608ZZ inner ring)",Fasteners,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=220
+32,M2x6x3.2 heat-set insert,Arm deck seam (INCLY brass),Inserts,1,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=30
+33,M3x6x4.2 heat-set insert,"Motor posts (4) + hatch (2) + arm (4) + camera stop (2) + V5 bearing cap (2)",Inserts,14,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=30
+34,M4x8x6 heat-set insert,"Vise shoe (2) + V5 platter center hub (1)",Inserts,3,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=22
+35,Dowel pin 6x30 mm,Base half alignment,Hardware,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=25
+36,Dowel pin 2x10 mm,Phone vise clamp screw retention,Hardware,2,Yes,Hardware tracker,,0.00,0.00,not stated,not stated,Have; Inventory qty=68
+,BUY-NOW COST (4 Buy / 32 Have),,,,,,,,35.96,35.96,,,Excludes parts marked Yes (Have). Live US vendor prices checked Jan 1 2027. $0 added Buy cost for V5.

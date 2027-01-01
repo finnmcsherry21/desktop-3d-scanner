@@ -1,0 +1,47 @@
+{
+  "part": "P_Bearing_Cap_V5",
+  "material": "Bambu PLA Basic (E=2200 MPa, nu=0.35, XY yield=35 MPa, Z yield=31 MPa)",
+  "load_case": "50.0 N axial uplift (3.27x nominal 15.3 N from 2.0 kg at r=100 mm on unsupported +Y side)",
+  "coarse": {
+    "lc_mm": 1.8,
+    "nodes": 1058,
+    "elements": 3379,
+    "min_gamma_quality": 0.2078,
+    "mean_gamma_quality": 0.6514,
+    "uplift_load_N": 50.0,
+    "reaction_Rz_N": -50.0,
+    "equilibrium_err_pct": 0.0,
+    "max_disp_mm": 0.11343,
+    "peak_vm_away_MPa": 4.656,
+    "peak_vm_global_MPa": 8.765,
+    "peak_szz_away_MPa": 1.621
+  },
+  "fine": {
+    "lc_mm": 1.2,
+    "nodes": 2346,
+    "elements": 8182,
+    "min_gamma_quality": 0.1732,
+    "mean_gamma_quality": 0.6822,
+    "uplift_load_N": 50.0,
+    "reaction_Rz_N": -50.0,
+    "equilibrium_err_pct": 0.0,
+    "max_disp_mm": 0.10026,
+    "peak_vm_away_MPa": 4.527,
+    "peak_vm_global_MPa": 8.415,
+    "peak_szz_away_MPa": 1.602
+  },
+  "mesh_convergence": {
+    "vm_diff_pct": 2.85,
+    "disp_diff_pct": 13.14,
+    "converged_within_5pct": false
+  },
+  "safety_factors_at_50N_overload": {
+    "sf_xy_vm": 7.73,
+    "sf_z_layer": 19.35
+  },
+  "safety_factors_at_15_3N_nominal": {
+    "sf_xy_vm": 25.27,
+    "sf_z_layer": 63.24
+  },
+  "elapsed_s": 14.05
+}
